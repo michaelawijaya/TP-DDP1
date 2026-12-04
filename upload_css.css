@@ -66,3 +66,35 @@ h2 { font-size: 1.15rem; }
   margin: 1.25rem 0 1rem;
   box-shadow: var(--shadow);
 }
+.ticket-head {
+  position: relative;
+  padding-bottom: 1.1rem;
+  border-bottom: 2px dashed var(--line); /* garis perforasi */
+}
+/* Dua lingkaran di tepi kiri-kanan garis perforasi = lekukan tiket */
+.ticket-head::before,
+.ticket-head::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.ticket-head::before { left: calc(-1.5rem - 11px); }
+.ticket-head::after { right: calc(-1.5rem - 11px); }
+.ticket .lead { margin: 1.1rem 0 0; color: var(--muted); }
+
+/* ---------- Kartu & form ---------- */
+.report-form,
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.report-form {
+  padding: 1.5rem;
+  border-top: 6px solid var(--accent); /* warna garis atas mengikuti Lost/Found */
+}
+.card { padding: 1.5rem; margin-top: 1rem; }
