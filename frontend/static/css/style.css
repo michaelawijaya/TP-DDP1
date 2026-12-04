@@ -1,0 +1,101 @@
+/* ===== 1. Warna-warna utama ===== */
+:root {
+    --warna-utama: #004d40;
+    /* hijau tua */
+    --warna-aksen: #f7941d;
+    /* oranye */
+    --warna-latar: #f8fafc;
+    /* abu sangat muda */
+    --warna-teks: #1f2937;
+    /* abu gelap */
+    --warna-putih: #ffffff;
+}
+
+/* ===== 2. Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== 3. Halaman ===== */
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background-color: var(--warna-latar);
+    color: var(--warna-teks);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== 4. Navbar ===== */
+.navbar {
+    background-color: var(--warna-utama);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 48px;
+}
+
+.navbar-logo {
+    color: var(--warna-putih);
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.navbar-logo span {
+    color: var(--warna-aksen);
+    margin: 0 2px;
+}
+
+.navbar-menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.navbar-menu a {
+    color: var(--warna-putih);
+    text-decoration: none;
+    font-weight: 400;
+}
+
+.navbar-menu a:hover,
+.navbar-menu a.active {
+    color: var(--warna-aksen);
+}
+
+.navbar-menu a.btn-masuk {
+    background-color: var(--warna-aksen);
+    color: var(--warna-utama);
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.navbar-menu a.btn-masuk:hover {
+    opacity: 0.85;
+}
+
+/* ===== 5. Isi halaman ===== */
+.konten {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+/* ===== 6. Footer ===== */
+.footer {
+    background-color: var(--warna-utama);
+    color: var(--warna-putih);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
