@@ -59,3 +59,31 @@
     </fieldset>
      #<!-- [Fitur: Nama barang] wajib, 3–100 karakter (dibatasi atribut minlength & maxlength) -->
     <div class="field">
+      <label for="description">
+      Deskripsi
+     </label>
+     <textarea aria-describedby="description-hint description-error" id="description" maxlength="1000" minlength="10" name="description" required="" rows="4"></textarea>
+     <p class="hint" id="description-hint">
+      Ciri-ciri barang: warna, merek, isi, stiker, goresan. 10&ndash;1000 karakter.
+     </p>
+     <p class="error" id="description-error">
+      Deskripsi wajib diisi, 10&ndash;1000 karakter.
+     </p>
+    </div>
+    <div class="row">
+     <!--
+          [Fitur: Kategori — dropdown dari JSON]
+          Pilihan di bawah adalah salinan statis dari options.json.
+          Supaya benar-benar dari JSON: kosongkan <option> selain yang pertama, lalu
+          isi lewat JavaScript (fetch options.json) atau render dari backend.
+          value = ID yang dikirim ke API, teks = label yang tampil.
+        -->
+     <div class="field">
+      <label for="category">
+       Kategori
+      </label>
+      <select aria-describedby="category-error" id="category" name="category" required="">
+       <option value="">
+        Pilih kategori&hellip;
+       </option>
+       <option value="electronics">
