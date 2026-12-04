@@ -1,3 +1,39 @@
-h1 {
-    color: red;
+:root {
+  --paper: #e8edf2;       /* latar halaman */
+  --card: #ffffff;        /* latar kartu/form */
+  --ink: #13263b;         /* teks utama & tombol utama */
+  --muted: #566678;       /* teks pendukung */
+  --line: #cfd8e1;        /* garis & border */
+  --lost: #b4530a;
+  --lost-soft: #fdf0dc;
+  --found: #0b6e66;
+  --found-soft: #d9f2ee;
+  --danger: #b3261e;
+  --danger-soft: #fdecea;
+  --success: #1b6e3a;
+  --success-soft: #e4f4ea;
+  --accent: var(--ink);   /* warna aksen aktif; berubah mengikuti Lost/Found */
+  --accent-soft: #e4e9ef;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(19, 38, 59, 0.06), 0 10px 28px rgba(19, 38, 59, 0.08);
 }
+
+/* ---------- Dasar ---------- */
+* { box-sizing: border-box; }
+
+/* Atribut hidden harus selalu menang atas display bawaan komponen lain */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+}
+
+.container { max-width: 680px; margin: 0 auto; padding: 0 1rem 3rem; }
+
+h1, h2 { line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 0.5rem; }
+h1 { font-size: clamp(1.5rem, 4.5vw, 2rem); }
+h2 { font-size: 1.15rem; }
