@@ -22,10 +22,40 @@
    <div class="ticket">
     <div class="ticket-head">
      <h1>
-      #Kehilangan atau menemukan barang?
+       #Kehilangan atau menemukan barang?
      </h1>
     </div>
     <p class="lead">
      #Isi laporan di bawah supaya pemilik dan penemu barang bisa saling terhubung.
     </p>
    </div>
+   <form action="/reports" class="report-form" enctype="multipart/form-data" id="report-form" method="post">
+    #<!--
+        [Fitur: Pilih Lost/Found]
+        Dua radio bernama "type". Saat dipilih, CSS otomatis mengganti warna form
+        serta label tanggal/lokasi (lihat style.css). Nilai terkirim: "lost" atau "found".
+      -->
+    <fieldset aria-describedby="type-error" class="field">
+     <legend>
+      #Jenis laporan
+     </legend>
+     <div class="segmented">
+      <label class="segment">
+       <input id="type-lost" name="type" required="" type="radio" value="lost"/>
+       <span class="segment-lost">
+        #Barang hilang (Lost)
+       </span>
+      </label>
+      <label class="segment">
+       <input id="type-found" name="type" required="" type="radio" value="found"/>
+       <span class="segment-found">
+        #Barang ditemukan (Found)
+       </span>
+      </label>
+     </div>
+     <p class="error" id="type-error">
+      #Pilih jenis laporan: hilang atau ditemukan.
+     </p>
+    </fieldset>
+     #<!-- [Fitur: Nama barang] wajib, 3–100 karakter (dibatasi atribut minlength & maxlength) -->
+    <div class="field">
