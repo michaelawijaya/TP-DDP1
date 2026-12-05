@@ -117,3 +117,241 @@
         #Pilih kategori.
       </p>
      </div>
+     <div class="field">
+      <label for="location">
+       <span class="label-neutral">
+        #Lokasi
+       </span>
+       <span class="label-lost">
+        #Lokasi hilang
+       </span>
+       <span class="label-found">
+        #Lokasi ditemukan
+       </span>
+      </label>
+      <select aria-describedby="location-error" id="location" name="location" required="">
+       <option value="">
+        #Pilih lokasi&hellip;
+       </option>
+       <option value="main-building">
+        #Gedung utama
+       </option>
+       <option selected="" value="library">
+        #Perpustakaan
+       </option>
+       <option value="canteen">
+        #Kantin
+       </option>
+       <option value="parking">
+        #Parkiran
+       </option>
+       <option value="mosque">
+        #Masjid / musala
+       </option>
+       <option value="garden">
+        #Taman
+       </option>
+       <option value="transport">
+        #Transportasi umum
+       </option>
+       <option value="others">
+        #Lainnya
+       </option>
+      </select>
+      <p class="error" id="location-error">
+       #Pilih lokasi.
+      </p>
+     </div>
+    </div>
+    <!-- [Fitur: Detail lokasi] opsional -->
+    <div class="field">
+     <label for="location_detail">
+      #Detail lokasi
+      <span class="optional">
+       #(opsional)
+      </span>
+     </label>
+     <input aria-describedby="location_detail-hint location_detail-error" autocomplete="off" id="location_detail" maxlength="200" name="location_detail" type="text" value="Lantai 2 dekat tangga"/>
+     <p class="hint" id="location_detail-hint">
+      #Contoh: lantai 2 dekat tangga, meja paling pojok. Maksimal 200 karakter.
+     </p>
+     <p class="error" id="location_detail-error">
+      #Detail lokasi maksimal 200 karakter.
+     </p>
+    </div>
+    <!-- [Fitur: Tanggal tidak boleh di masa depan] batas max perlu dipasang JS/backend (lihat index.html) -->
+    <div class="field">
+     <label for="date">
+      <span class="label-neutral">
+      #Tanggal kejadian
+      </span>
+      <span class="label-lost">
+       #Tanggal hilang
+      </span>
+      <span class="label-found">
+       #Tanggal ditemukan
+      </span>
+     </label>
+     <input aria-describedby="date-error" id="date" name="date" required="" type="date" value="2026-12-01"/>
+     <p class="error" id="date-error">
+      #Pilih tanggal yang valid (tidak boleh di masa depan).
+     </p>
+    </div>
+    <!--
+        [Fitur: Foto + preview] Di halaman edit, preview langsung tampil dengan foto lama dari server
+        (atribut hidden dihapus; src diganti URL foto laporan).
+      -->
+    <div class="field">
+     <label for="photo">
+      #Foto
+      <span class="optional">
+       #(opsional)
+      </span>
+     </label>
+     <input accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-describedby="photo-hint photo-error" id="photo" name="photo" type="file"/>
+     <p class="hint" id="photo-hint">
+      #JPG, PNG, atau WebP, maksimal 5 MB.
+     </p>
+     <div class="photo-preview" id="photo-preview">
+      <img alt="Foto laporan saat ini" id="photo-preview-img" src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='280' height='186'&gt;&lt;rect width='100%25' height='100%25' fill='%23c97a2b'/&gt;&lt;text x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='16' text-anchor='middle'&gt;Contoh foto lama&lt;/text&gt;&lt;/svg&gt;"/>
+     </div>
+     <!-- Cara menghapus foto lama tanpa JS: centang kotak ini, backend menghapus foto saat menyimpan -->
+     <label class="check">
+      <input name="remove_photo" type="checkbox" value="true"/>
+      #Hapus foto ini
+     </label>
+     <p class="error" id="photo-error">
+      #Foto harus JPG, PNG, atau WebP dan maksimal 5 MB.
+     </p>
+    </div>
+    <!-- [Fitur: Nama pelapor] -->
+    <div class="field">
+     <label for="reporter_name">
+      #Nama
+     </label>
+     <input aria-describedby="reporter_name-hint reporter_name-error" autocomplete="name" id="reporter_name" maxlength="50" minlength="2" name="reporter_name" required="" type="text" value="Budi"/>
+     <p class="hint" id="reporter_name-hint">
+      #2&ndash;50 karakter.
+     </p>
+     <p class="error" id="reporter_name-error">
+      N#ama wajib diisi, 2&ndash;50 karakter.
+     </p>
+    </div>
+    <!-- [Fitur: Cara kontak + isi kontak] petunjuk format ikut pilihan (CSS saja) -->
+    <div class="row row-contact">
+     <div class="field">
+      <label for="contact_method">
+       #Cara kontak
+      </label>
+      <select aria-describedby="contact_method-error" id="contact_method" name="contact_method" required="">
+       <option value="">
+        #Pilih&hellip;
+       </option>
+       <option value="email">
+        #Email
+       </option>
+       <option selected="" value="phone">
+        #Nomor HP
+       </option>
+       <option value="line">
+        #LINE
+       </option>
+       <option value="discord">
+        #Discord
+       </option>
+      </select>
+      <p class="error" id="contact_method-error">
+       #Pilih cara kontak.
+      </p>
+     </div>
+     <div class="field">
+      <label for="contact_value">
+       #Isi kontak
+      </label>
+      <input aria-describedby="contact_value-hint contact_value-error" autocomplete="off" id="contact_value" maxlength="100" name="contact_value" required="" type="text" value="081234567890"/>
+      <p class="hint contact-hint contact-hint-default" id="contact_value-hint">
+       #Pilih cara kontak dulu.
+      </p>
+      <p class="hint contact-hint contact-hint-email">
+       #Contoh: nama@email.com
+      </p>
+      <p class="hint contact-hint contact-hint-phone">
+       #Contoh: 08123456789 atau +628123456789
+      </p>
+      <p class="hint contact-hint contact-hint-line">
+       #ID LINE, 4&ndash;20 karakter: huruf, angka, titik, strip, garis bawah.
+      </p>
+      <p class="hint contact-hint contact-hint-discord">
+       #Username Discord, contoh: budi_santoso
+      </p>
+      <p class="error" id="contact_value-error">
+       #Kontak wajib diisi dengan format yang sesuai cara kontak.
+      </p>
+     </div>
+    </div>
+    <div class="form-actions">
+     <button class="btn btn-primary" type="submit">
+      #Simpan perubahan
+     </button>
+    </div>
+   </form>
+   <!--
+      [Fitur: Tombol "Sudah kembali/Diklaim" dan "Hapus"]
+      Dua form terpisah di luar form edit (form HTML tidak boleh bersarang).
+      Ganti 123 dengan ID laporan. Alamat & _method di bawah hanya contoh, sesuaikan dengan API-mu.
+    -->
+   <section class="card actions">
+    <h2>
+     #Status laporan
+    </h2>
+    <!-- Saat laporan selesai: ganti teks jadi "Sudah kembali ke pemiliknya" dan tambahkan class badge-done -->
+    <p>
+     #Saat ini:
+     <span class="badge">
+      #Masih aktif
+     </span>
+    </p>
+    <div class="actions-row">
+     <!--
+          Tombol tandai selesai. Teks tombol mengikuti jenis laporan:
+          "Sudah kembali" untuk laporan Lost, "Sudah diklaim" untuk laporan Found.
+          Kalau laporan sudah selesai, tambahkan atribut disabled pada tombolnya.
+        -->
+     <form action="/reports/123" class="inline-form" method="post">
+      <input name="_method" type="hidden" value="PATCH"/>
+      <input name="status" type="hidden" value="resolved"/>
+      <button class="btn btn-secondary" type="submit">
+       #Sudah kembali
+      </button>
+     </form>
+     <!--
+          Tombol hapus dengan konfirmasi tanpa JavaScript: klik "Hapus laporan" membuka
+          panel konfirmasi, tombol "Ya, hapus" baru mengirim permintaan hapus.
+        -->
+     <details class="confirm">
+      <summary class="btn btn-danger">
+       #Hapus laporan
+      </summary>
+      <div class="confirm-box">
+       <p>
+        #Hapus laporan ini secara permanen? Tindakan ini tidak bisa dibatalkan.
+       </p>
+       <form action="/reports/123" class="inline-form" method="post">
+        <input name="_method" type="hidden" value="DELETE"/>
+        <div class="actions-row">
+         <button class="btn btn-solid-danger" type="submit">
+          Ya, hapus
+         </button>
+         <!-- Membatalkan: cukup tutup panel dengan tombol ini (tanpa mengirim apa pun) -->
+         <a class="btn btn-secondary" href="edit.html?id=123">
+          Batal
+         </a>
+        </div>
+       </form>
+      </div>
+     </details>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
