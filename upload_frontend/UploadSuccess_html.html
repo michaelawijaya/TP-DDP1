@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   #Laporan terkirim &mdash; Lost &amp; Found
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="site-header">
+   <div class="container">
+    <a class="brand" href="index.html">
+     <span aria-hidden="true" class="brand-hole">
+     </span>
+     #Lost &amp; Found
+    </a>
+   </div>
+  </header>
+  <main class="container">
+   <!--
+      [Fitur: Halaman "berhasil" setelah kirim form]
+      Tujuan redirect setelah POST /reports sukses.
+    -->
+   <section class="card success">
+    <div aria-hidden="true" class="success-mark">
+     &checkmark;
+    </div>
+    <h1>
+     #Laporan terkirim
+    </h1>
+    <p>
+     #Terima kasih. Laporanmu sudah tersimpan dan bisa dilihat orang lain.
+    </p>
+    <div class="actions-row">
+     <a class="btn btn-primary" href="index.html">
+      #Buat laporan lain
+     </a>
+     <a class="btn btn-secondary" href="edit.html?id=123">
+      #Edit laporan ini
+     </a>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
