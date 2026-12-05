@@ -71,7 +71,7 @@
      </p>
     </div>
     <div class="row">
-     <!--
+     # <!--
           [Fitur: Kategori — dropdown dari JSON]
           Pilihan di bawah adalah salinan statis dari options.json.
           Supaya benar-benar dari JSON: kosongkan <option> selain yang pertama, lalu
@@ -87,3 +87,94 @@
         Pilih kategori&hellip;
        </option>
        <option value="electronics">
+        Elektronik (HP, laptop, earphone)
+       </option>
+       <option value="documents">
+        Dokumen &amp; kartu (KTP, KTM, SIM, ATM)
+       </option>
+       <option value="bags">
+        Tas &amp; dompet
+       </option>
+       <option value="keys">
+        Kunci
+       </option>
+       <option value="clothing">
+        Pakaian &amp; aksesori
+       </option>
+       <option value="books">
+        Buku &amp; alat tulis
+       </option>
+       <option value="others">
+        Lainnya
+       </option>
+      </select>
+      <p class="error" id="category-error">
+       Pilih kategori barang.
+      </p>
+     </div>
+     #<!--
+          #[Fitur: Lokasi — dropdown dari JSON] sama seperti kategori (salinan statis dari options.json).
+          Label berganti otomatis: "Lokasi" → "Lokasi hilang" / "Lokasi ditemukan" sesuai pilihan Lost/Found.
+        -->
+     <div class="field">
+      <label for="location">
+       <span class="label-neutral">
+        #Lokasi
+       </span>
+       <span class="label-lost">
+        #Lokasi hilang
+       </span>
+       <span class="label-found">
+        #Lokasi ditemukan
+       </span>
+      </label>
+      <select aria-describedby="location-error" id="location" name="location" required="">
+       <option value="">
+        #Pilih lokasi&hellip;
+       </option>
+       <option value="main-building">
+        #Gedung 
+       </option>
+       <option value="library">
+        #Perpustakaan
+       </option>
+       <option value="canteen">
+        #Kantin
+       </option>
+       <option value="parking">
+        #Parkiran
+       </option>
+       <option value="mosque">
+        #Masjid / musala
+       </option>
+       <option value="garden">
+        #Taman
+       </option>
+       <option value="transport">
+        #Transportasi umum
+       </option>
+       <option value="others">
+        #Lainnya
+       </option>
+      </select>
+      <p class="error" id="location-error">
+       #Pilih lokasi.
+      </p>
+     </div>
+    </div>
+    #<!-- [Fitur: Detail lokasi] opsional, maksimal 200 karakter -->
+    <div class="field">
+     <label for="location_detail">
+      #Detail lokasi
+      <span class="optional">
+       #(opsional)
+      </span>
+     </label>
+     <input aria-describedby="location_detail-hint location_detail-error" autocomplete="off" id="location_detail" maxlength="200" name="location_detail" type="text"/>
+     <p class="hint" id="location_detail-hint">
+      #Contoh: lantai 2 dekat tangga, meja paling pojok. Maksimal 200 karakter.
+     </p>
+     <p class="error" id="location_detail-error">
+      #Detail lokasi maksimal 200 karakter.
+     </p>
+    </div>
