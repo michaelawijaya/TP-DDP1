@@ -352,3 +352,23 @@ textarea:user-invalid,
     width: 100%;
   }
 }
+/* ------------------------------------------------------------
+   TAMBAHAN UNTUK script.js — kotak pesan
+   Dipakai script.js untuk: error saat kirim gagal, "Perubahan berhasil disimpan",
+   "Laporan ditandai selesai", dan pesan gagal memuat laporan.
+   ------------------------------------------------------------ */
+.alert {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+.alert-error   { background: var(--danger-soft);  border-color: #f1b8b4; color: #7a1a15; }
+.alert-success { background: var(--success-soft); border-color: #b6dfc3; color: #14502a; }
+
+/* Perbaikan layar kecil: padding kartu di HP adalah 1rem (bukan 1.5rem), jadi posisi dua
+   lingkaran "lekukan tiket" ikut disesuaikan. Tanpa ini halaman bisa bergeser ke samping di HP. */
+@media (max-width: 480px) {
+  .ticket-head::before { left: calc(-1rem - 11px); }
+  .ticket-head::after  { right: calc(-1rem - 11px); }
+}
