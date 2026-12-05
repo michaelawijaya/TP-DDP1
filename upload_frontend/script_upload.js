@@ -36,5 +36,122 @@
     description: "Deskripsi",
     location_detail: "Detail lokasi",
     reporter_name: "Nama",
-    reporter_email: "Email",
+    contact_value: "Kontak",
   };
+
+  // [Fitur: Validasi format kontak sesuai jenisnya]
+  // Tiap cara kontak punya placeholder, jenis keyboard HP, pola format, dan pesan error.
+  // Kalau spek formatnya beda, ubah pola (regex) dan pesannya di sini.
+  const CONTACTS = {
+    // Email: ada teks sebelum dan sesudah "@", domain berakhiran minimal 2 huruf.
+    email: {
+      placeholder: "nama@email.com",
+      inputMode: "email",
+      test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
+      message: "Format email tidak valid. Contoh: nama@email.com",
+    },
+    // Nomor HP Indonesia: diawali 08, 628, atau +628, total 10–13 digit.
+    phone: {
+      placeholder: "08123456789",
+      inputMode: "tel",
+      test: (v) => /^(\+62|62|0)8\d{8,11}$/.test(v),
+      message: "Nomor HP tidak valid. Pakai format 08xxxxxxxxxx atau +628xxxxxxxxxx.",
+    },
+    // ID LINE: 4–20 karakter huruf, angka, titik, strip, atau garis bawah.
+    line: {
+      placeholder: "ID LINE kamu",
+      inputMode: "text",
+      test: (v) => /^[A-Za-z0-9._-]{4,20}$/.test(v),
+      message: "ID LINE tidak valid. Isi 4–20 karakter: huruf, angka, titik, strip, atau garis bawah.",
+    },
+    // Discord: username baru (2–32 karakter huruf kecil/angka/titik/garis bawah, tanpa dua titik
+    // berurutan) atau format lama "nama#1234".
+    discord: {
+      placeholder: "username",
+      inputMode: "text",
+      test: (v) => /^(?!.*\.\.)[a-z0-9_.]{2,32}$/.test(v) || /^[^#]{2,32}#\d{4}$/.test(v),
+      message:
+        "Username Discord tidak valid. Pakai 2–32 karakter huruf kecil, angka, titik, atau garis bawah (atau format lama nama#1234).",
+    },
+  };
+
+  // [Fitur: Tombol "Sudah kembali/Diklaim"]
+  // Teks tombol & status mengikuti jenis laporan.
+  const TYPE_TEXT = {
+    lost: { resolveLabel: "Sudah kembali", resolvedText: "Sudah kembali ke pemiliknya" },
+    found: { resolveLabel: "Sudah diklaim", resolvedText: "Sudah diklaim pemiliknya" },
+  };
+
+  // Urutan isian di form: dipakai saat memvalidasi semuanya dan untuk memindahkan
+  // fokus ke isian pertama yang salah. Isian yang tidak ada di halaman otomatis dilewati.
+  const FIELD_ORDER = [
+    "type",
+    "item_name",
+    "description",
+    "category",
+    "location",
+    "location_detail",
+    "date",
+    "photo",
+    "reporter_name",
+    "contact_method",
+    "contact_value",
+  ];
+
+  // ------------------------------------------------------------
+  // HELPER KECIL
+  // ------------------------------------------------------------
+  const $ = (selector, root) => (root || document).querySelector(selector);
+  const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
+
+  // [Fitur: Pesan berhasil / gagal] Kotak pesan; kirim teks kosong untuk menyembunyikan.
+  // Gayanya (.alert, .alert-error, .alert-success) ada di bagian tambahan style.css.
+  function makeAlert() {
+    const box = document.createElement("div");
+    box.setAttribute("role", "alert");
+    box.hidden = true;
+    return box;
+  }
+  function showAlert(box, text, kind) {
+    box.textContent = text || "";
+    box.className = "alert alert-" + (kind || "error");
+    box.hidden = !text;
+  }
+
+  // ------------------------------------------------------------
+  // [Fitur: Kirim ke backend] Semua panggilan ke API lewat satu fungsi
+  // ------------------------------------------------------------
+  // Error khusus dari API. status = kode HTTP (0 = gagal terhubung).
+  // fieldErrors = pesan per isian kalau server menolak data (HTTP 422).
+  class ApiError extends Error {
+    constructor(message, status, fieldErrors) {
+      super(message);
+      this.name = "ApiError";
+      this.status = status;
+      this.fieldErrors = fieldErrors || null;
+    }
+  }
+
+  // Server boleh mengirim { item_name: "..." } atau { item_name: ["...", "..."] }.
+  function toFieldErrors(errors) {
+    if (!errors || typeof errors !== "object" || Array.isArray(errors)) return null;
+    const result = {};
+    Object.keys(errors).forEach((key) => {
+      const value = errors[key];
+      result[key] = Array.isArray(value) ? String(value[0]) : String(value);
+    });
+    return result;
+  }
+
+  async function request(url, init) {
+    const options = Object.assign({}, init);
+    // Accept: JSON supaya backend (mis. Laravel) membalas error validasi sebagai JSON, bukan redirect.
+    // Content-Type sengaja tidak diisi untuk FormData: browser menambahkan boundary-nya sendiri.
+    options.headers = Object.assign({ Accept: "application/json" }, options.headers);
+
+    let response;
+    try {
+      response = await fetch(url, options);
+    } catch (err) {
+      throw new ApiError("Tidak bisa terhubung ke server. Periksa koneksi internetmu lalu coba lagi.", 0);
+    }
