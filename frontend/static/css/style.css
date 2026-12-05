@@ -224,3 +224,130 @@ body {
   padding: 20px;
   font-size: 0.9rem;
 }
+
+/* ===== 11. Filter ===== */
+.filter {
+  background-color: var(--warna-putih);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 20px;
+  margin: 16px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Tombol Semua / Hilang / Ditemukan */
+.filter-jenis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--warna-utama);
+  background-color: transparent;
+  color: var(--warna-utama);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.chip:hover {
+  background-color: #e3f0ed;
+}
+
+.chip.aktif {
+  background-color: var(--warna-utama);
+  color: var(--warna-putih);
+}
+
+/* Dropdown + tanggal berjajar, turun ke bawah kalau layar sempit */
+.filter-isian {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.filter-kolom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--warna-teks-pudar);
+}
+
+.filter-kolom select,
+.filter-kolom input {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 9px 10px;
+  border: 1px solid #d6d3cc;
+  border-radius: 8px;
+  background-color: var(--warna-putih);
+  color: var(--warna-teks);
+}
+
+.filter-kolom select:focus,
+.filter-kolom input:focus {
+  outline: 2px solid var(--warna-aksen);
+  border-color: transparent;
+}
+
+.tombol-reset {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f1efe7;
+  color: var(--warna-utama);
+  cursor: pointer;
+}
+
+.tombol-reset:hover {
+  background-color: #e6e2d6;
+}
+
+/* ===== 12. Pagination ===== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.halaman-btn {
+  font-family: inherit;
+  font-size: 0.9rem;
+  min-width: 40px;
+  padding: 8px 12px;
+  border: 1px solid #d6d3cc;
+  border-radius: 8px;
+  background-color: var(--warna-putih);
+  color: var(--warna-utama);
+  cursor: pointer;
+}
+
+.halaman-btn:hover:not(:disabled) {
+  border-color: var(--warna-utama);
+}
+
+.halaman-btn.aktif {
+  background-color: var(--warna-aksen);
+  border-color: var(--warna-aksen);
+  color: var(--warna-utama);
+  font-weight: 600;
+}
+
+.halaman-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
