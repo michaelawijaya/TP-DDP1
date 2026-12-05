@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Edit laporan &mdash; Lost &amp; Found
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="site-header">
+   <div class="container">
+    <a class="brand" href="index.html">
+     <span aria-hidden="true" class="brand-hole">
+     </span>
+     Lost &amp; Found
+    </a>
+   </div>
+  </header>
+  <main class="container">
+   <div class="ticket">
+    <div class="ticket-head">
+     <h1>
+      Edit laporan
+     </h1>
+    </div>
+    <p class="lead">
+     Perbarui data laporan, atau tandai kalau barangnya sudah selesai diurus.
+    </p>
+   </div>
+   <!--
+      [Fitur: Halaman edit — pakai ulang form yang sama]
+      Isi form ini sama persis dengan index.html (struktur, atribut validasi, class CSS).
+      Bedanya hanya tiga hal:
+        1. action menunjuk ke laporan yang diedit: /reports/123 (ganti 123 dengan ID laporan).
+        2. Ada input tersembunyi _method=PUT. Form HTML hanya mengenal GET/POST, dan banyak
+           backend (Laravel, Rails, Express method-override) membaca _method untuk menjalankan PUT.
+           Kalau pakai fetch() dari JavaScript, cukup kirim method PUT langsung dan hapus input ini.
+        3. Isiannya sudah terisi dari data laporan: value="..." pada input teks/tanggal,
+           isi di antara <textarea>…</textarea>, atribut checked pada radio, dan selected pada <option>.
+           Nilai di bawah hanya contoh; backend/JS yang mengisinya dari data laporan.
+      Kalau backend memakai template, bagian form ini bisa dijadikan satu file potongan (partial)
+      yang dipakai bersama oleh index.html dan edit.html.
+    -->
+   <form action="/reports/123" class="report-form" enctype="multipart/form-data" id="report-form" method="post">
+    <input name="_method" type="hidden" value="PUT"/>
+    <!-- [Fitur: Pilih Lost/Found] radio sudah terpilih sesuai laporan -->
+    <fieldset aria-describedby="type-error" class="field">
+     <legend>
+      Jenis laporan
+     </legend>
+     <div class="segmented">
+      <label class="segment">
+       <input checked="" id="type-lost" name="type" required="" type="radio" value="lost"/>
+       <span class="segment-lost">
+        Barang hilang (Lost)
+       </span>
+      </label>
+      <label class="segment">
+       <input id="type-found" name="type" required="" type="radio" value="found"/>
+       <span class="segment-found">
+        Barang ditemukan (Found)
+       </span>
+      </label>
+     </div>
+     <p class="error" id="type-error">
+      Pilih jenis laporan: hilang atau ditemukan.
+     </p>
+    </fieldset>
+    <!-- [Fitur: Nama barang] terisi lewat atribut value -->
+    <div class="field">
+     <label for="item_name">
+      Nama barang
+     </label>
+     <input aria-describedby="item_name-hint item_name-error" autocomplete="off" id="item_name" maxlength="100" minlength="3" name="item_name" required="" type="text" value="Dompet kulit hitam"/>
+     <p class="hint" id="item_name-hint">
+      3&ndash;100 karakter.
+     </p>
+     <p class="error" id="item_name-error">
+      Nama barang wajib diisi, 3&ndash;100 karakter.
+     </p>
+    </div>
+    <!-- [Fitur: Deskripsi] terisi lewat isi tag <textarea> -->
+    <div class="field">
+     <label for="description">
+      Deskripsi
+     </label>
+     <textarea aria-describedby="description-hint description-error" id="description" maxlength="1000" minlength="10" name="description" required="" rows="4">Dompet kulit warna hitam, isi KTP dan kartu ATM.</textarea>
+     <p class="hint" id="description-hint">
+      Ciri-ciri barang: warna, merek, isi, stiker, goresan. 10&ndash;1000 karakter.
+     </p>
+     <p class="error" id="description-error">
+      Deskripsi wajib diisi, 10&ndash;1000 karakter.
+     </p>
+    </div>
+    <div class="row">
+     <!-- [Fitur: Kategori — dropdown dari JSON] opsi yang sesuai ditandai selected -->
+     <div class="field">
+      <label for="category">
+       Kategori
+      </label>
+      <select aria-describedby="category-error" id="category" name="category" required="">
+       <option value="">
+        Pilih kategori&hellip;
+       </option>
+       <option value="electronics">
+        Elektronik (HP, laptop, earphone)
+       </option>
+       <option value="documents">
+        Dokumen &amp; kartu (KTP, KTM, SIM, ATM)
+       </option>
+       <option selected="" value="bags">
+        Tas &amp; dompet
+       </option>
+       <option value="keys">
+        Kunci
+       </option>
+       <option value="clothing">
+        Pakaian &amp; aksesori
+       </option>
+       <option value="books">
+        Buku &amp; alat tulis
+       </option>
+       <option value="others">
+        Lainnya
+       </option>
+      </select>
+      <p class="error" id="category-error">
+       
