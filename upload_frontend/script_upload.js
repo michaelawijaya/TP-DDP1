@@ -155,3 +155,42 @@
     } catch (err) {
       throw new ApiError("Tidak bisa terhubung ke server. Periksa koneksi internetmu lalu coba lagi.", 0);
     }
+
+    const data = await response.json().catch(() => null); // 204 / body kosong → null
+    if (!response.ok) {
+      throw new ApiError(
+        (data && data.message) || "Permintaan gagal (kode " + response.status + ").",
+        response.status,
+        toFieldErrors(data && data.errors)
+      );
+    }
+    return data;
+  }
+
+  const api = {
+    // POST /reports — buat laporan baru (multipart/form-data karena ada foto)
+    create: (formData) => request(REPORTS_URL, { method: "POST", body: formData }),
+    // GET /reports/:id — ambil satu laporan (untuk mengisi form edit)
+    get: (id) => request(reportUrl(id)),
+    // PUT /reports/:id — simpan perubahan laporan
+    update: (id, formData) => request(reportUrl(id), { method: "PUT", body: formData }),
+    // PATCH /reports/:id — tandai selesai (Sudah kembali / Sudah diklaim)
+    resolve: (id) =>
+      request(reportUrl(id), {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "resolved" }),
+      }),
+    // DELETE /reports/:id — hapus laporan permanen
+    remove: (id) => request(reportUrl(id), { method: "DELETE" }),
+  };
+  
+  function initReportForm(form) {
+    // [Fitur: Halaman edit — pakai ulang form yang sama]
+    // Mode edit dikenali dari input tersembunyi _method=PUT yang ada di edit.html.
+    const isEdit = Boolean($('input[name="_method"][value="PUT"]', form));
+    const reportId = isEdit ? new URLSearchParams(location.search).get("id") : null; // edit.html?id=123
+
+    const ctl = (name) => form.elements.namedItem(name); // null kalau isian tidak ada di halaman
+    const controls = (name) => $$('[name="' + name + '"]', form);
+    const fieldNames = FIELD_ORDER.filter((name) => ctl(name));
