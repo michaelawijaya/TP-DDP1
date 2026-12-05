@@ -184,7 +184,7 @@
     // DELETE /reports/:id — hapus laporan permanen
     remove: (id) => request(reportUrl(id), { method: "DELETE" }),
   };
-  
+
   function initReportForm(form) {
     // [Fitur: Halaman edit — pakai ulang form yang sama]
     // Mode edit dikenali dari input tersembunyi _method=PUT yang ada di edit.html.
@@ -194,3 +194,221 @@
     const ctl = (name) => form.elements.namedItem(name); // null kalau isian tidak ada di halaman
     const controls = (name) => $$('[name="' + name + '"]', form);
     const fieldNames = FIELD_ORDER.filter((name) => ctl(name));
+
+    const submitBtn = $('button[type="submit"]', form);
+    const submitLabel = submitBtn.textContent.trim();
+    let busy = false;
+
+    // Kotak pesan: satu di dalam form (error kirim), satu di atas form (berhasil disimpan, dsb.)
+    const formAlert = makeAlert();
+    form.prepend(formAlert);
+    const pageAlert = makeAlert();
+    form.before(pageAlert);
+
+    // Validasi bawaan browser dimatikan supaya pesan error tampil di bawah kolom (bukan gelembung).
+    // Aturannya tetap sama: dibaca dari atribut HTML.
+    form.noValidate = true;
+
+    // ----------------------------------------------------------
+    // [Fitur: Pesan error di bawah tiap isian]
+    // Teks pesan ditaruh di <p id="NAMA-error"> yang sudah ada di HTML; class "has-error"
+    // pada .field membuat CSS menampilkannya dan memerahkan kolom.
+    // ----------------------------------------------------------
+    function setError(name, message) {
+      const box = document.getElementById(name + "-error");
+      const field = (box || ctl(name) || form).closest(".field");
+      if (box && message) box.textContent = message;
+      if (field) field.classList.toggle("has-error", Boolean(message));
+      controls(name).forEach((el) => el.setAttribute("aria-invalid", message ? "true" : "false"));
+    }
+    function hasError(name) {
+      const field = (document.getElementById(name + "-error") || ctl(name) || form).closest(".field");
+      return Boolean(field && field.classList.contains("has-error"));
+    }
+
+    // ----------------------------------------------------------
+    // [Fitur: Validasi] Aturan tiap isian. Tiap fungsi mengembalikan teks error, atau "" kalau benar.
+    // ----------------------------------------------------------
+
+    // [Fitur: Validasi batas jumlah karakter]
+    // Wajib diisi / minimal / maksimal karakter, dibaca dari atribut required, minlength, maxlength.
+    function lengthError(name, value, el) {
+      const label = FIELD_LABELS[name];
+      const text = value.trim();
+      if (!text) return el.required ? label + " wajib diisi." : "";
+      if (el.minLength > 0 && text.length < el.minLength) {
+        return label + " minimal " + el.minLength + " karakter (sekarang " + text.length + ").";
+      }
+      if (el.maxLength > 0 && text.length > el.maxLength) {
+        return label + " maksimal " + el.maxLength + " karakter (sekarang " + text.length + ").";
+      }
+      return "";
+    }
+
+    // [Fitur: Tanggal tidak boleh di masa depan]
+    // Tanggal hari ini menurut jam perangkat, format YYYY-MM-DD (sama dengan nilai <input type="date">).
+    function todayString() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    }
+    function dateError(value) {
+      if (!value) return "Tanggal wajib diisi.";
+      // Pastikan benar-benar tanggal yang ada (31 Februari ditolak).
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+      const y = m ? Number(m[1]) : 0;
+      const mo = m ? Number(m[2]) : 0;
+      const d = m ? Number(m[3]) : 0;
+      const parsed = m ? new Date(y, mo - 1, d) : null;
+      const real = parsed && parsed.getFullYear() === y && parsed.getMonth() === mo - 1 && parsed.getDate() === d;
+      if (!real) return "Format tanggal tidak valid.";
+      if (value > todayString()) return "Tanggal tidak boleh di masa depan.";
+      return "";
+    }
+
+        function photoError(file) {
+      if (!file) return "";
+      if (PHOTO_RULES.types.indexOf(file.type) === -1) return "Format foto harus " + PHOTO_RULES.label + ".";
+      if (file.size === 0) return "File foto kosong. Pilih file lain.";
+      if (file.size > PHOTO_RULES.maxBytes) {
+        const mb = (file.size / (1024 * 1024)).toFixed(1).replace(".", ",");
+        return "Ukuran foto maksimal " + PHOTO_RULES.maxBytes / (1024 * 1024) + " MB (file ini " + mb + " MB).";
+      }
+      return "";
+    }
+
+    // [Fitur: Format kontak sesuai jenisnya]
+    // Nomor HP dirapikan dulu: spasi, strip, titik, dan kurung dibuang ("0812-3456 7890" → "081234567890").
+    function normalizeContact(method, value) {
+      const text = String(value || "").trim();
+      return method === "phone" ? text.replace(/[\s\-().]/g, "") : text;
+    }
+    function contactError() {
+      const method = ctl("contact_method") ? ctl("contact_method").value : "";
+      const el = ctl("contact_value");
+      const value = normalizeContact(method, el.value);
+      const general = lengthError("contact_value", value, el); // wajib diisi & panjang
+      if (general) return general;
+      const format = CONTACTS[method];
+      return format && !format.test(value) ? format.message : "";
+    }
+    // Validasi satu isian berdasarkan namanya.
+    function validateField(name) {
+      const el = ctl(name);
+      if (!el) return "";
+      switch (name) {
+        case "type":
+          return $('input[name="type"]:checked', form) ? "" : "Pilih jenis laporan: hilang atau ditemukan.";
+        case "item_name":
+        case "description":
+        case "location_detail":
+        case "reporter_name":
+          return lengthError(name, el.value, el);
+        case "category":
+          return el.value ? "" : "Pilih kategori barang.";
+        case "location":
+          return el.value ? "" : "Pilih lokasi.";
+        case "date":
+          return dateError(el.value);
+        case "photo":
+          return photoError(el.files && el.files[0]);
+        case "contact_method":
+          return CONTACTS[el.value] ? "" : "Pilih cara kontak.";
+        case "contact_value":
+          return contactError();
+        default:
+          return "";
+      }
+    }
+    function validate(name) {
+      const message = validateField(name);
+      setError(name, message);
+      return message;
+    }
+
+    // Validasi semua isian sekaligus (saat tombol kirim ditekan).
+    // Hasil: { namaIsian: "pesan error" }, hanya berisi isian yang salah.
+    function validateAll() {
+      const errors = {};
+      fieldNames.forEach((name) => {
+        const message = validate(name);
+        if (message) errors[name] = message;
+      });
+      return errors;
+    }
+    function focusFirstInvalid(errors) {
+      const first = fieldNames.find((name) => errors[name]);
+      const el = first && controls(first)[0];
+      if (el) el.focus();
+    }
+
+    // ----------------------------------------------------------
+    // [Fitur: Dropdown dari JSON]
+    // Isi Kategori & Lokasi diambil dari options.json. Kalau gagal dimuat (mis. halaman dibuka
+    // dari file tanpa server), pilihan bawaan yang sudah ada di HTML tetap dipakai.
+    // ----------------------------------------------------------
+    function fillSelect(select, items) {
+      if (!select || !Array.isArray(items)) return;
+      const current = select.value;
+      const placeholder =
+        Array.from(select.options).find((o) => o.value === "") || new Option("Pilih…", "");
+      const options = items
+        .filter((item) => item && item.id != null && item.label)
+        .map((item) => new Option(item.label, item.id));
+      select.replaceChildren(placeholder, ...options);
+      setSelectValue(select, current); // pertahankan pilihan yang sudah ada (halaman edit)
+    }
+    // Mengatur nilai <select> hanya kalau opsinya ada (kalau tidak, kembali ke "Pilih…").
+    function setSelectValue(select, value) {
+      const exists = Array.from(select.options).some((o) => o.value === String(value));
+      select.value = exists ? String(value) : "";
+    }
+    async function loadOptions() {
+      try {
+        const response = await fetch(OPTIONS_URL);
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const data = await response.json();
+        fillSelect(ctl("category"), data.categories);
+        fillSelect(ctl("location"), data.locations);
+      } catch (err) {
+        console.warn("options.json tidak bisa dimuat, memakai pilihan bawaan di HTML.", err);
+      }
+    }
+
+    // ----------------------------------------------------------
+    // [Fitur: Format kontak sesuai jenisnya] Placeholder & jenis keyboard ikut cara kontak yang dipilih.
+    // ----------------------------------------------------------
+    function updateContactInput() {
+      const value = ctl("contact_value");
+      if (!value) return;
+      const method = CONTACTS[ctl("contact_method") ? ctl("contact_method").value : ""];
+      value.placeholder = method ? method.placeholder : "Pilih cara kontak dulu";
+      value.inputMode = method ? method.inputMode : "text";
+    }
+
+    // ----------------------------------------------------------
+    // [Fitur: Preview foto sebelum dikirim]
+    // Foto yang dipilih langsung tampil di kotak .photo-preview. Di halaman edit, kotak itu
+    // menampilkan foto lama dari server sampai pengguna memilih foto baru.
+    // ----------------------------------------------------------
+    const photoInput = ctl("photo");
+    const previewBox = $("#photo-preview");
+    const previewImg = $("#photo-preview-img");
+    const removeBox = ctl("remove_photo"); // kotak centang "Hapus foto ini" (hanya di halaman edit)
+    let objectUrl = null; // alamat sementara untuk preview file baru
+    let savedPhotoSrc = previewBox && !previewBox.hidden && previewImg ? previewImg.getAttribute("src") || "" : "";
+
+    function showPreview(src) {
+      if (!previewBox || !previewImg) return;
+      previewImg.src = src;
+      previewBox.hidden = false;
+    }
+    function hidePreview() {
+      if (!previewBox || !previewImg) return;
+      previewImg.removeAttribute("src");
+      previewBox.hidden = true;
+    }
+    function revokeObjectUrl() {
+      if (objectUrl) URL.revokeObjectURL(objectUrl); // bebaskan memori
+      objectUrl = null;
+    }
