@@ -1,47 +1,59 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lost &amp; Found Kampus</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost &amp; Found Kampus</title>
 
-    <!-- Font Poppins dari Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Poppins dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <!-- CSS kita -->
-    <link rel="stylesheet" href="../static/css/style.css">
+  <!-- CSS kita -->
+  <link rel="stylesheet" href="../static/css/style.css">
 </head>
-
 <body>
 
-    <!-- ===== NAVBAR ===== -->
-    <header class="navbar">
-        <a href="index.html" class="navbar-logo">Lost<span>&amp;</span>Found</a>
-        <nav>
-            <ul class="navbar-menu">
-                <li><a href="index.html" class="active">Beranda</a></li>
-                <li><a href="upload.html">Laporkan Barang</a></li>
-                <li><a href="laporan-saya.html">Laporan Saya</a></li>
-                <li><a href="login.html" class="btn-masuk">Masuk</a></li>
-            </ul>
-        </nav>
-    </header>
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="index.html" class="navbar-logo">Lost<span>&amp;</span>Found</a>
+    <nav>
+      <ul class="navbar-menu">
+        <li><a href="index.html" class="active">Beranda</a></li>
+        <li><a href="upload.html">Laporkan Barang</a></li>
+        <li><a href="laporan-saya.html">Laporan Saya</a></li>
+        <li><a href="login.html" class="btn-masuk">Masuk</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <!-- ===== ISI HALAMAN ===== -->
-    <main class="konten">
-        <h1>Barang Hilang &amp; Ditemukan</h1>
-        <p>Daftar laporan nanti muncul di sini (Hari 2).</p>
-    </main>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-isi">
+      <h1>Kehilangan barang di kampus?<br>Yuk, kita bantu cari.</h1>
+      <p>Lihat barang yang ditemukan teman-teman, atau laporkan barangmu yang hilang. Cuma butuh beberapa menit.</p>
+      <div class="hero-tombol">
+        <a href="upload.html" class="tombol tombol-terang">Laporkan barang</a>
+        <a href="#laporan" class="tombol tombol-aksen">Lihat laporan</a>
+      </div>
+    </div>
+  </section>
 
-    <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-        <p>&copy; 2026 Tim TP-DDP1 · Fasilkom</p>
-        <p>Website Lost and Found Kampus</p>
-    </footer>
+  <!-- ===== DAFTAR LAPORAN ===== -->
+  <main class="konten" id="laporan">
+    <h2>Laporan terbaru</h2>
+    <p id="info-laporan" class="info-laporan">Memuat laporan…</p>
+    <div id="daftar-laporan" class="grid-laporan"></div>
+  </main>
 
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 Tim TP-DDP1 · Fasilkom</p>
+    <p>Website Lost and Found Kampus</p>
+  </footer>
+
+  <!-- JavaScript ditaruh paling bawah, setelah semua HTML siap -->
+  <script src="../static/js/beranda.js"></script>
 </body>
-
 </html>

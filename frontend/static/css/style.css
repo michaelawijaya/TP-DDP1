@@ -1,101 +1,226 @@
 /* ===== 1. Warna-warna utama ===== */
 :root {
-    --warna-utama: #004d40;
-    /* hijau tua */
-    --warna-aksen: #f7941d;
-    /* oranye */
-    --warna-latar: #f8fafc;
-    /* abu sangat muda */
-    --warna-teks: #1f2937;
-    /* abu gelap */
-    --warna-putih: #ffffff;
+  --warna-utama: #004d40;      /* hijau tua */
+  --warna-aksen: #f7941d;      /* oranye */
+  --warna-latar: #faf7f2;      /* krem muda */
+  --warna-teks: #1f2937;       /* abu gelap */
+  --warna-teks-pudar: #6b7280; /* abu sedang */
+  --warna-putih: #ffffff;
 }
 
 /* ===== 2. Reset ===== */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 /* ===== 3. Halaman ===== */
 body {
-    font-family: "Poppins", Arial, sans-serif;
-    background-color: var(--warna-latar);
-    color: var(--warna-teks);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: var(--warna-latar);
+  color: var(--warna-teks);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ===== 4. Navbar ===== */
 .navbar {
-    background-color: var(--warna-utama);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 18px 48px;
+  background-color: var(--warna-utama);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 48px;
 }
 
 .navbar-logo {
-    color: var(--warna-putih);
-    font-size: 1.4rem;
-    font-weight: 700;
-    text-decoration: none;
+  color: var(--warna-putih);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .navbar-logo span {
-    color: var(--warna-aksen);
-    margin: 0 2px;
+  color: var(--warna-aksen);
+  margin: 0 2px;
 }
 
 .navbar-menu {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 28px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
 }
 
 .navbar-menu a {
-    color: var(--warna-putih);
-    text-decoration: none;
-    font-weight: 400;
+  color: var(--warna-putih);
+  text-decoration: none;
 }
 
 .navbar-menu a:hover,
 .navbar-menu a.active {
-    color: var(--warna-aksen);
+  color: var(--warna-aksen);
 }
 
 .navbar-menu a.btn-masuk {
-    background-color: var(--warna-aksen);
-    color: var(--warna-utama);
-    padding: 10px 24px;
-    border-radius: 6px;
-    font-weight: 600;
+  background-color: var(--warna-aksen);
+  color: var(--warna-utama);
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: 600;
 }
 
 .navbar-menu a.btn-masuk:hover {
-    opacity: 0.85;
+  opacity: 0.85;
 }
 
-/* ===== 5. Isi halaman ===== */
+/* ===== 5. Hero ===== */
+.hero {
+  background-color: var(--warna-utama);
+  color: var(--warna-putih);
+  padding: 48px 0 64px;
+}
+
+.hero-isi {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  max-width: 560px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 28px;
+}
+
+.hero-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ===== 6. Tombol (bisa dipakai di mana aja) ===== */
+.tombol {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.tombol:hover {
+  transform: translateY(-2px);
+}
+
+.tombol-terang {
+  background-color: #f1efe7;
+  color: var(--warna-utama);
+}
+
+.tombol-aksen {
+  background-color: var(--warna-aksen);
+  color: var(--warna-utama);
+}
+
+/* ===== 7. Isi halaman ===== */
 .konten {
-    flex: 1;
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 32px;
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 32px;
 }
 
-/* ===== 6. Footer ===== */
+.info-laporan {
+  color: var(--warna-teks-pudar);
+  margin: 4px 0 24px;
+}
+
+/* ===== 8. Grid + kartu laporan ===== */
+.grid-laporan {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.kartu {
+  background-color: var(--warna-putih);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kartu:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.kartu-foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: #e8efe9;
+}
+
+.kartu-isi {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kartu-judul {
+  font-size: 1.05rem;
+}
+
+.kartu-meta {
+  font-size: 0.85rem;
+  color: var(--warna-teks-pudar);
+}
+
+/* ===== 9. Badge Hilang / Ditemukan ===== */
+.badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge-hilang {
+  background-color: #fde8e8;
+  color: #b42318;
+}
+
+.badge-ditemukan {
+  background-color: #e3f4ec;
+  color: #05603a;
+}
+
+/* ===== 10. Footer ===== */
 .footer {
-    background-color: var(--warna-utama);
-    color: var(--warna-putih);
-    text-align: center;
-    padding: 20px;
-    font-size: 0.9rem;
+  background-color: var(--warna-utama);
+  color: var(--warna-putih);
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
 }
