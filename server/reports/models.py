@@ -96,6 +96,7 @@ class Report(models.Model):
     incident_date = models.DateField()
     photo = models.ImageField(
         upload_to=report_image_upload_to,
+        max_length=500,
         null=True,
         blank=True,
     )

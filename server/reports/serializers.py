@@ -135,7 +135,11 @@ class ReportListSerializer(serializers.ModelSerializer):
         ]
 
     def get_imageUrl(self, obj):
-        return obj.photo.url if obj.photo else None
+        if not obj.photo:
+            return None
+        if obj.photo.name.startswith(("http://", "https://")):
+            return obj.photo.name
+        return obj.photo.url
 
 
 class ReportDetailSerializer(ReportListSerializer):
@@ -257,7 +261,8 @@ class ReportWriteSerializer(serializers.ModelSerializer):
 
         # Hapus file lama dari storage jika foto diganti atau dihapus
         if old_photo and old_photo != instance.photo:
-            old_photo.delete(save=False)
+            if not old_photo.name.startswith(("http://", "https://")):
+                old_photo.delete(save=False)
 
         return instance
 

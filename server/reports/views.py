@@ -381,6 +381,7 @@ class AdminReportDetailView(APIView):
             )
 
         if report.photo:
-            report.photo.delete(save=False)
+            if not report.photo.name.startswith(("http://", "https://")):
+                report.photo.delete(save=False)
         report.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
