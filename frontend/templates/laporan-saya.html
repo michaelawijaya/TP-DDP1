@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Saya · Lost &amp; Found UI</title>
+
+  <!-- Font Poppins dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS kita (sama dengan halaman lain) -->
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="index.html" class="navbar-logo">Lost<span>&amp;</span>Found</a>
+    <nav>
+      <ul class="navbar-menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="upload.html">Laporkan Barang</a></li>
+        <li><a href="laporan-saya.html" class="active">Laporan Saya</a></li>
+        <li><a href="login.html" class="btn-masuk">Masuk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== DAFTAR LAPORAN SAYA ===== -->
+  <main class="konten">
+    <h2>Laporan Saya</h2>
+    <p id="info-laporan" class="info-laporan">Memuat laporanmu…</p>
+
+    <!-- Kartu-kartu diisi oleh laporan-saya.js -->
+    <div id="daftar-laporan" class="grid-laporan"></div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 Tim TP-DDP1 · Fasilkom UI</p>
+    <p>Website Lost and Found Universitas Indonesia</p>
+  </footer>
+
+  <script src="../static/js/navbar.js"></script>
+  <script src="../static/js/laporan-saya.js"></script>
+</body>
+</html>

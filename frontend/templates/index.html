@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost &amp; Found UI</title>
+
+  <!-- Font Poppins dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS kita -->
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="index.html" class="navbar-logo">Lost<span>&amp;</span>Found</a>
+    <nav>
+      <ul class="navbar-menu">
+        <li><a href="index.html" class="active">Beranda</a></li>
+        <li><a href="upload.html">Laporkan Barang</a></li>
+        <li><a href="laporan-saya.html">Laporan Saya</a></li>
+        <li><a href="login.html" class="btn-masuk">Masuk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-isi">
+      <h1>Kehilangan barang di kampus?<br>Yuk, kita bantu cari.</h1>
+      <p>Lihat barang yang ditemukan teman-teman, atau laporkan barangmu yang hilang. Cuma butuh beberapa menit.</p>
+      <div class="hero-tombol">
+        <a href="upload.html" class="tombol tombol-terang">Laporkan barang</a>
+        <a href="#laporan" class="tombol tombol-aksen">Lihat laporan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DAFTAR LAPORAN ===== -->
+  <main class="konten" id="laporan">
+    <h2>Laporan terbaru</h2>
+
+    <!-- ===== FILTER (BARU di Hari 3) ===== -->
+    <form id="form-filter" class="filter">
+      <!-- Kotak cari nama barang -->
+      <label class="filter-kolom">
+        Cari barang
+        <input type="search" id="filter-cari" maxlength="100"
+               placeholder="Contoh: dompet, laptop, kunci motor">
+      </label>
+
+      <!-- Tombol jenis laporan -->
+      <div class="filter-jenis" role="group" aria-label="Jenis laporan">
+        <button type="button" class="chip aktif" data-jenis="SEMUA">Semua</button>
+        <button type="button" class="chip" data-jenis="LOST">Hilang</button>
+        <button type="button" class="chip" data-jenis="FOUND">Ditemukan</button>
+      </div>
+
+      <!-- Dropdown & tanggal -->
+      <div class="filter-isian">
+        <label class="filter-kolom">
+          Kategori
+          <select id="filter-kategori">
+            <option value="">Semua kategori</option>
+          </select>
+        </label>
+
+        <label class="filter-kolom">
+          Lokasi
+          <select id="filter-lokasi">
+            <option value="">Semua lokasi</option>
+          </select>
+        </label>
+
+        <label class="filter-kolom">
+          Dari tanggal
+          <input type="date" id="filter-dari">
+        </label>
+
+        <label class="filter-kolom">
+          Sampai tanggal
+          <input type="date" id="filter-sampai">
+        </label>
+
+        <button type="reset" class="tombol-reset">Reset filter</button>
+      </div>
+    </form>
+
+    <p id="info-laporan" class="info-laporan">Memuat laporan…</p>
+    <div id="daftar-laporan" class="grid-laporan"></div>
+
+    <!-- ===== PAGINATION (BARU di Hari 3) ===== -->
+    <nav id="pagination" class="pagination" aria-label="Halaman laporan"></nav>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 Tim TP-DDP1 · Fasilkom UI</p>
+    <p>Website Lost and Found Universitas Indonesia</p>
+  </footer>
+
+  <!-- JavaScript ditaruh paling bawah, setelah semua HTML siap -->
+  <script src="../static/js/navbar.js"></script>
+  <script src="../static/js/beranda.js"></script>
+</body>
+</html>
