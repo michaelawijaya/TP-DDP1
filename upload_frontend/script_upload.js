@@ -639,3 +639,112 @@
         badge.classList.toggle("badge-done", resolved);
       }
     }
+
+    // Kunci seluruh halaman (dipakai kalau laporan tidak bisa dimuat), supaya data contoh/yang
+    // salah tidak sengaja disimpan atau menghapus laporan lain.
+    function lockPage() {
+      [form, actionsCard].forEach((el) => {
+        if (!el) return;
+        el.inert = true;
+        el.style.opacity = "0.6";
+      });
+    }
+
+    // Menjalankan aksi dengan tombol terkunci selama proses dan pesan error yang jelas kalau gagal.
+    async function runAction(task) {
+      showAlert(actionAlert, "");
+      if (resolveBtn) resolveBtn.disabled = true;
+      if (deleteBtn) deleteBtn.disabled = true;
+      try {
+        await task();
+      } catch (err) {
+        showAlert(actionAlert, err.message || "Aksi gagal. Coba lagi.", "error");
+      } finally {
+        if (deleteBtn) deleteBtn.disabled = false;
+        renderStatus();
+      }
+    }
+
+    // [Fitur: Tombol "Sudah kembali/Diklaim"]
+    // Minta konfirmasi, lalu ubah status laporan menjadi selesai lewat PATCH /reports/:id.
+    if (resolveForm) {
+      resolveForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const text = TYPE_TEXT[report.type];
+        const label = text ? text.resolveLabel : "selesai";
+        if (!confirm('Tandai laporan ini sebagai "' + label + '"?')) return;
+        runAction(async () => {
+          await api.resolve(reportId);
+          report.status = "resolved";
+          renderStatus();
+          showAlert(pageAlert, "Laporan ditandai selesai.", "success");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    // [Fitur: Tombol "Hapus"]
+    // Konfirmasinya sudah ada di panel <details> (tombol "Ya, hapus" baru muncul setelah "Hapus laporan"
+    // diklik). Di sini permintaan hapusnya: DELETE /reports/:id, lalu tampilkan pesan "Laporan dihapus".
+    if (deleteForm) {
+      deleteForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        runAction(async () => {
+          await api.remove(reportId);
+          showDeleted();
+        });
+      });
+    }
+    // Tombol "Batal": cukup tutup panel konfirmasi (tanpa pindah halaman).
+    if (cancelLink && details) {
+      cancelLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        details.open = false;
+      });
+    }
+
+    // Pesan setelah laporan dihapus: gantikan isi halaman dengan kartu "Laporan dihapus".
+    function showDeleted() {
+      const card = document.createElement("section");
+      card.className = "card success";
+      card.tabIndex = -1;
+
+      const mark = document.createElement("div");
+      mark.className = "success-mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = "✓";
+
+      const title = document.createElement("h1");
+      title.textContent = "Laporan dihapus";
+      const text = document.createElement("p");
+      text.textContent = "Laporan ini sudah dihapus dan tidak akan tampil lagi.";
+
+      const row = document.createElement("div");
+      row.className = "actions-row";
+      const link = document.createElement("a");
+      link.className = "btn btn-primary";
+      link.href = HOME_PAGE;
+      link.textContent = "Buat laporan baru";
+      row.appendChild(link);
+
+      card.append(mark, title, text, row);
+      $("main").replaceChildren(card);
+      window.scrollTo({ top: 0 });
+      card.focus(); // pindahkan fokus supaya pembaca layar langsung membacakan pesannya
+    }
+
+    // ----------------------------------------------------------
+    // [Fitur: Halaman edit — memuat data laporan]
+    // ----------------------------------------------------------
+    // Setelah simpan: ambil ulang data dari server (supaya foto terbaru tampil). Kalau gagal,
+    // perubahan tetap sudah tersimpan, jadi cukup perbarui jenis dari isi form.
+    async function reloadAfterSave() {
+      try {
+        report = await api.get(reportId);
+        fillForm(report);
+      } catch (err) {
+        const type = $('input[name="type"]:checked', form);
+        report.type = type ? type.value : report.type;
+      }
+      renderStatus();
+    }
