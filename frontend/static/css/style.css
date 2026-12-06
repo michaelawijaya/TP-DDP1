@@ -351,3 +351,153 @@ body {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+/* ===== 13. Halaman detail ===== */
+.link-kembali {
+  display: inline-block;
+  color: var(--warna-utama);
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.link-kembali:hover {
+  color: var(--warna-aksen);
+}
+
+.detail {
+  background-color: var(--warna-putih);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* laptop: foto kiri, info kanan */
+}
+
+.detail-foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: #e8efe9;
+  align-self: start; /* foto nempel di atas, nggak ikut memanjang */
+}
+
+.detail-isi {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-judul {
+  font-size: 1.7rem;
+  line-height: 1.3;
+}
+
+.detail-info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  font-size: 0.95rem;
+}
+
+.detail-info dt {
+  color: var(--warna-teks-pudar);
+}
+
+.detail-subjudul {
+  font-size: 1.05rem;
+  margin-top: 8px;
+}
+
+.detail-deskripsi {
+  line-height: 1.7;
+}
+
+/* Kotak kontak */
+.kontak {
+  background-color: #f3f8f6;
+  border-left: 4px solid var(--warna-utama);
+  border-radius: 8px;
+  padding: 18px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kontak h2 {
+  font-size: 1.05rem;
+}
+
+.kontak-nama {
+  font-weight: 600;
+}
+
+.kontak-cara {
+  word-break: break-all; /* biar email panjang nggak keluar kotak */
+}
+
+.kontak-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.kontak-tombol .tombol {
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.tombol-garis {
+  background-color: transparent;
+  border: 1.5px solid var(--warna-utama);
+  color: var(--warna-utama);
+}
+
+.kontak-tips {
+  font-size: 0.85rem;
+  color: var(--warna-teks-pudar);
+  line-height: 1.6;
+}
+
+/* HP: foto di atas, info di bawah */
+@media (max-width: 760px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-isi {
+    padding: 20px;
+  }
+}
+
+/* ===== 14. Kotak pesan (404 / kosong / error) ===== */
+.kotak-pesan {
+  background-color: var(--warna-putih);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  padding: 56px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.kotak-pesan-ikon {
+  font-size: 3rem;
+}
+
+.kotak-pesan h1 {
+  font-size: 1.5rem;
+}
+
+.kotak-pesan p {
+  color: var(--warna-teks-pudar);
+  max-width: 440px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
