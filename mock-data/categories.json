@@ -21,10 +21,46 @@
   },
   {
     "id": 6,
-    "name": "Tumblers & Personal Items"
+    "name": "Chargers & Cables"
   },
   {
     "id": 7,
+    "name": "Audio & Wearables"
+  },
+  {
+    "id": 8,
+    "name": "Tumblers & Drinkware"
+  },
+  {
+    "id": 9,
+    "name": "Eyewear"
+  },
+  {
+    "id": 10,
+    "name": "Umbrellas"
+  },
+  {
+    "id": 11,
+    "name": "Helmets & Riding Gear"
+  },
+  {
+    "id": 12,
+    "name": "Jewelry & Watches"
+  },
+  {
+    "id": 13,
+    "name": "Personal Care & Cosmetics"
+  },
+  {
+    "id": 14,
+    "name": "Sports & Hobby Gear"
+  },
+  {
+    "id": 15,
+    "name": "Medical & Health Items"
+  },
+  {
+    "id": 16,
     "name": "Others"
   }
 ]

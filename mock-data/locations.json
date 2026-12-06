@@ -1,34 +1,78 @@
 [
   {
     "id": 1,
-    "name": "Gedung Fasilkom"
-  },
-  {
-    "id": 2,
     "name": "Classroom"
   },
   {
-    "id": 3,
+    "id": 2,
     "name": "Canteen"
   },
   {
-    "id": 4,
+    "id": 3,
     "name": "Student Lounge"
   },
   {
+    "id": 4,
+    "name": "Auditorium & Hall"
+  },
+  {
     "id": 5,
-    "name": "Auditorium"
+    "name": "Parking Area"
   },
   {
     "id": 6,
-    "name": "Parking Lot"
+    "name": "Place of Worship"
   },
   {
     "id": 7,
-    "name": "Mosque"
+    "name": "Laboratory"
   },
   {
     "id": 8,
-    "name": "Others"
+    "name": "Restroom"
+  },
+  {
+    "id": 9,
+    "name": "Corridor & Stairs"
+  },
+  {
+    "id": 10,
+    "name": "Elevator"
+  },
+  {
+    "id": 11,
+    "name": "Lobby & Reception"
+  },
+  {
+    "id": 12,
+    "name": "Academic & Admin Office"
+  },
+  {
+    "id": 13,
+    "name": "Student Organization Room"
+  },
+  {
+    "id": 14,
+    "name": "Sports Facility"
+  },
+  {
+    "id": 15,
+    "name": "Campus Shuttle Stop"
+  },
+  {
+    "id": 16,
+    "name": "Garden & Gazebo"
+  },
+  {
+    "id": 17,
+    "name": "Print Shop & Store"
+  },
+  {
+    "id": 18,
+    "name": "Security Post"
+  },
+  {
+    "id": 19,
+    "name": "Other Location"
   }
 ]
