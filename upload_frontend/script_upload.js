@@ -528,3 +528,114 @@
       }
       setBusy(false);
     });
+    // ----------------------------------------------------------
+    // [Fitur: Validasi langsung saat mengisi]
+    // ----------------------------------------------------------
+    // Cek sebuah kolom begitu selesai diisi (blur). Radio & file dicek saat dipilih.
+    form.addEventListener("focusout", (event) => {
+      const el = event.target;
+      if (!fieldNames.includes(el.name) || el.type === "radio" || el.type === "file") return;
+      validate(el.name);
+    });
+    // Saat mengetik: kalau kolom sedang error, cek ulang supaya pesannya hilang begitu isiannya benar.
+    form.addEventListener("input", (event) => {
+      const el = event.target;
+      if (fieldNames.includes(el.name) && el.type !== "file" && hasError(el.name)) validate(el.name);
+    });
+    // Perubahan pilihan: jenis laporan, dropdown, tanggal, cara kontak, foto.
+    form.addEventListener("change", (event) => {
+      const el = event.target;
+      if (el.name === "photo") return onPhotoChange();
+      if (el.name === "remove_photo") return onRemovePhotoToggle();
+      if (el.name === "contact_method") {
+        updateContactInput();
+        validate("contact_method");
+        // Format isi kontak bergantung pada jenisnya, jadi cek ulang kalau sudah terisi.
+        if (ctl("contact_value").value || hasError("contact_value")) validate("contact_value");
+        return;
+      }
+      if (fieldNames.includes(el.name)) validate(el.name);
+    });
+
+    // ----------------------------------------------------------
+    // [Fitur: Halaman edit — isian sudah terisi]
+    // Mengisi form dari data laporan yang diambil dari server.
+    // ----------------------------------------------------------
+    function fillForm(report) {
+      controls("type").forEach((radio) => {
+        radio.checked = radio.value === report.type;
+      });
+      ["item_name", "description", "location_detail", "reporter_name", "contact_value"].forEach((name) => {
+        if (ctl(name)) ctl(name).value = report[name] == null ? "" : report[name];
+      });
+      ["category", "location", "contact_method"].forEach((name) => {
+        if (ctl(name)) setSelectValue(ctl(name), report[name] == null ? "" : report[name]);
+      });
+      if (ctl("date")) ctl("date").value = String(report.date || "").slice(0, 10); // buang jam kalau ada
+
+      setSavedPhoto(report.photo_url);
+      fieldNames.forEach((name) => setError(name, "")); // bersihkan error lama
+      updateContactInput();
+    }
+
+    // ----------------------------------------------------------
+    // Persiapan awal
+    // ----------------------------------------------------------
+    // [Fitur: Tanggal tidak boleh di masa depan] kalender browser ikut menonaktifkan tanggal setelah hari ini.
+    if (ctl("date")) ctl("date").max = todayString();
+    updateContactInput();
+
+    // [Halaman edit] Setelah perubahan tersimpan: tampilkan pesan, lalu muat ulang data supaya foto terbaru tampil.
+    // (Fungsi ini dipanggil dari event submit di atas, setelah semua bagian di bawah ini siap.)
+    let editApi = null;
+    async function afterSave() {
+      showAlert(pageAlert, "Perubahan berhasil disimpan.", "success");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (editApi) await editApi.reloadAfterSave();
+    }
+
+    // Halaman edit: dropdown dimuat dulu, baru data laporan (supaya pilihan yang tersimpan bisa terpilih).
+    if (isEdit) editApi = initEditActions({ form, reportId, pageAlert, fillForm, loadOptions });
+    else loadOptions();
+  }
+
+  // ============================================================
+  // HALAMAN EDIT — tombol "Sudah kembali/Diklaim" dan "Hapus"
+  // ============================================================
+  function initEditActions(ctx) {
+    const { form, reportId, pageAlert, fillForm, loadOptions } = ctx;
+
+    const actionsCard = $(".actions");
+    const resolveForm = $('input[name="_method"][value="PATCH"]') && $('input[name="_method"][value="PATCH"]').closest("form");
+    const deleteForm = $('input[name="_method"][value="DELETE"]') && $('input[name="_method"][value="DELETE"]').closest("form");
+    const resolveBtn = resolveForm && $('button[type="submit"]', resolveForm);
+    const deleteBtn = deleteForm && $('button[type="submit"]', deleteForm);
+    const badge = $(".actions .badge");
+    const details = $("details.confirm");
+    const cancelLink = $(".confirm-box a.btn");
+
+    // Kotak pesan khusus untuk aksi (error gagal tandai selesai / hapus), di atas deretan tombol.
+    const actionAlert = makeAlert();
+    const actionsRow = $(".actions .actions-row");
+    if (actionsRow) actionsRow.before(actionAlert);
+
+    // Data laporan yang sedang diedit (jenis & status dipakai untuk tombol dan lencana).
+    const checkedType = $('input[name="type"]:checked', form);
+    let report = { type: checkedType ? checkedType.value : "", status: "active" };
+
+    // ----------------------------------------------------------
+    // [Fitur: Tombol "Sudah kembali/Diklaim"] tampilan status & tombol
+    // ----------------------------------------------------------
+    function renderStatus() {
+      const text = TYPE_TEXT[report.type];
+      const resolved = report.status === "resolved";
+      // Teks tombol mengikuti jenis laporan: Lost → "Sudah kembali", Found → "Sudah diklaim".
+      if (resolveBtn) {
+        resolveBtn.textContent = text ? text.resolveLabel : "Sudah kembali / diklaim";
+        resolveBtn.disabled = resolved; // sudah selesai → tidak perlu ditekan lagi
+      }
+      if (badge) {
+        badge.textContent = resolved ? (text ? text.resolvedText : "Selesai") : "Masih aktif";
+        badge.classList.toggle("badge-done", resolved);
+      }
+    }
