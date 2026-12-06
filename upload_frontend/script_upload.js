@@ -748,3 +748,52 @@
       }
       renderStatus();
     }
+
+    (async function load() {
+      if (!reportId) {
+        showAlert(pageAlert, "ID laporan tidak ada di alamat halaman. Contoh yang benar: edit.html?id=123", "error");
+        lockPage();
+        renderStatus();
+        return;
+      }
+      form.setAttribute("aria-busy", "true");
+      await loadOptions(); // dropdown dulu, baru isi form
+      try {
+        report = await api.get(reportId);
+        fillForm(report);
+      } catch (err) {
+        showAlert(
+          pageAlert,
+          err.status === 404
+            ? "Laporan tidak ditemukan. Mungkin sudah dihapus."
+            : "Laporan tidak bisa dimuat: " + err.message,
+          "error"
+        );
+        lockPage();
+      }
+      form.removeAttribute("aria-busy");
+      renderStatus();
+    })();
+
+    return { reloadAfterSave: reloadAfterSave };
+  }
+
+  // ============================================================
+  // HALAMAN BERHASIL (success.html)
+  // [Fitur: Halaman "berhasil"] Tautan "Edit laporan ini" memakai ID dari alamat halaman: success.html?id=123
+  // ============================================================
+  function initSuccessPage() {
+    const link = $('a[href^="' + EDIT_PAGE + '"]');
+    if (!link) return;
+    const id = new URLSearchParams(location.search).get("id");
+    if (id) link.href = EDIT_PAGE + "?id=" + encodeURIComponent(id);
+    else link.hidden = true; // tanpa ID, tautan edit tidak bisa dibuat dengan benar
+  }
+
+  // ------------------------------------------------------------
+  // Mulai: kenali halaman yang sedang dibuka
+  // ------------------------------------------------------------
+  const reportForm = $("#report-form");
+  if (reportForm) initReportForm(reportForm);
+  else initSuccessPage();
+})();
