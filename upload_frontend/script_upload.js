@@ -412,3 +412,119 @@
       if (objectUrl) URL.revokeObjectURL(objectUrl); // bebaskan memori
       objectUrl = null;
     }
+    // Tampilkan foto lama dari server (kalau ada dan tidak ditandai untuk dihapus), kalau tidak sembunyikan.
+    function showSavedPhoto() {
+      if (savedPhotoSrc && !(removeBox && removeBox.checked)) showPreview(savedPhotoSrc);
+      else hidePreview();
+    }
+    // Dipanggil setiap pengguna memilih (atau membatalkan) file.
+    function onPhotoChange() {
+      revokeObjectUrl();
+      const file = photoInput.files && photoInput.files[0];
+      const message = validate("photo");
+      if (file && !message) {
+        objectUrl = URL.createObjectURL(file);
+        showPreview(objectUrl);
+        if (removeBox) removeBox.checked = false; // foto baru menggantikan foto lama
+      } else {
+        showSavedPhoto(); // tidak ada file / file ditolak → kembali ke foto lama (atau kosong)
+      }
+    }
+    // [Halaman edit] Kotak centang "Hapus foto ini": kosongkan pilihan file dan sembunyikan preview.
+    function onRemovePhotoToggle() {
+      if (removeBox.checked) {
+        photoInput.value = "";
+        revokeObjectUrl();
+        setError("photo", "");
+      }
+      showSavedPhoto();
+    }
+    // [Halaman edit] Mengatur foto lama dari server (url kosong = laporan tidak punya foto).
+    function setSavedPhoto(url) {
+      savedPhotoSrc = url || "";
+      if (photoInput) photoInput.value = "";
+      revokeObjectUrl();
+      if (removeBox) {
+        removeBox.checked = false;
+        const wrap = removeBox.closest("label");
+        if (wrap) wrap.hidden = !savedPhotoSrc; // tidak ada foto lama → tidak ada yang bisa dihapus
+      }
+      showSavedPhoto();
+    }
+
+    // ----------------------------------------------------------
+    // [Fitur: Kirim form ke POST /reports]
+    // Mengumpulkan isi form menjadi FormData (multipart, karena ada foto).
+    // ----------------------------------------------------------
+    function buildFormData() {
+      const data = new FormData(form);
+      data.delete("_method"); // method asli (PUT) dikirim lewat fetch, bukan lewat field ini
+      ["item_name", "description", "location_detail", "reporter_name"].forEach((name) => {
+        if (ctl(name)) data.set(name, ctl(name).value.trim());
+      });
+      const method = ctl("contact_method").value;
+      data.set("contact_value", normalizeContact(method, ctl("contact_value").value)); // HP dirapikan
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) data.delete("photo"); // jangan kirim bagian file yang kosong
+      if (file) data.delete("remove_photo"); // foto baru menang atas "hapus foto"
+      return data;
+    }
+
+    function setBusy(on) {
+      busy = on;
+      submitBtn.disabled = on;
+      submitBtn.textContent = on ? (isEdit ? "Menyimpan…" : "Mengirim…") : submitLabel;
+      form.setAttribute("aria-busy", on ? "true" : "false");
+    }
+
+    // Menampilkan error dari server. Pesan untuk isian yang ada di halaman tampil di bawah
+    // kolomnya; sisanya digabung ke kotak pesan di atas form.
+    function showServerError(err) {
+      const leftovers = [];
+      if (err.fieldErrors) {
+        Object.keys(err.fieldErrors).forEach((name) => {
+          if (ctl(name) && document.getElementById(name + "-error")) setError(name, err.fieldErrors[name]);
+          else leftovers.push(name + ": " + err.fieldErrors[name]);
+        });
+        const firstShown = fieldNames.find((name) => hasError(name));
+        if (firstShown) controls(firstShown)[0].focus();
+      }
+      if (err.fieldErrors && !leftovers.length) {
+        showAlert(formAlert, "Server menolak sebagian isian. Periksa pesan di bawah kolom yang ditandai.", "error");
+      } else {
+        showAlert(formAlert, [err.message].concat(leftovers).join(" "), "error");
+        formAlert.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (busy) return; // cegah kirim ganda
+
+      showAlert(formAlert, "");
+      showAlert(pageAlert, "");
+
+      // [Fitur: Validasi] cek semua isian; kalau ada yang salah, tampilkan error & berhenti.
+      const errors = validateAll();
+      if (Object.keys(errors).length) {
+        focusFirstInvalid(errors);
+        return;
+      }
+
+      setBusy(true);
+      try {
+        if (isEdit) {
+          await api.update(reportId, buildFormData());
+          await afterSave();
+        } else {
+          const created = await api.create(buildFormData());
+          // [Fitur: Halaman "berhasil"] arahkan ke success.html, bawa ID laporan baru untuk tautan edit.
+          const id = created && created.id != null ? "?id=" + encodeURIComponent(created.id) : "";
+          location.href = SUCCESS_PAGE + id;
+          return; // tombol dibiarkan terkunci selama pindah halaman
+        }
+      } catch (err) {
+        showServerError(err);
+      }
+      setBusy(false);
+    });
