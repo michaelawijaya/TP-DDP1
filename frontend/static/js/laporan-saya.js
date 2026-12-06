@@ -66,6 +66,7 @@ function statusLaporan(lap) {
     if (sudahLewat) return { teks: "Expired", kelas: "status-expired", aktif: false };
     return { teks: "Aktif", kelas: "status-aktif", aktif: true };
   }
+  if (lap.status === "EXPIRED") return { teks: "Expired", kelas: "status-expired", aktif: false };
   if (lap.status === "RETURNED") return { teks: "Selesai", kelas: "status-selesai", aktif: false };
   if (lap.status === "REMOVED") return { teks: "Dihapus", kelas: "status-dihapus", aktif: false };
   return { teks: lap.status, kelas: "status-expired", aktif: false }; // status lain (jaga-jaga)

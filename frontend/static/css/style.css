@@ -627,3 +627,21 @@ body {
   transform: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
+
+/* ===== 18. Halaman daftar (petunjuk & error per kotak) ===== */
+.petunjuk {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--warna-teks-pudar);
+}
+
+.petunjuk:empty,
+.pesan-kolom:empty {
+  display: none;
+}
+
+.pesan-kolom {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: #c62828;
+}
