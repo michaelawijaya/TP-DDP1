@@ -1,5 +1,6 @@
 import math
 from datetime import datetime
+from typing import Optional
 
 from django.db import transaction
 from django.utils import timezone
@@ -31,6 +32,18 @@ def parse_positive_int(raw_value: str, field_name: str = "id") -> int:
     if not raw_value.isdigit() or int(raw_value) < 1:
         raise ValidationError({field_name: "Must be a positive integer."})
     return int(raw_value)
+
+
+def parse_search_query(request) -> Optional[str]:
+    q_values = request.query_params.getlist("q")
+    if len(q_values) > 1:
+        raise ValidationError({"q": "Repeated query parameters are not supported."})
+    if not q_values:
+        return None
+    cleaned = q_values[0].strip()
+    if len(cleaned) > 100:
+        raise ValidationError({"q": "Search query must be at most 100 characters."})
+    return cleaned or None
 
 
 def get_report_or_404(report_id: str) -> Report:
@@ -130,6 +143,7 @@ class ReportListCreateView(APIView):
 
     def get(self, request):
         known_params = [
+            "q",
             "type",
             "categoryId",
             "locationId",
@@ -142,6 +156,8 @@ class ReportListCreateView(APIView):
         for param in known_params:
             if len(request.query_params.getlist(param)) > 1:
                 raise ValidationError({param: "Repeated query parameters are not supported."})
+
+        q_search = parse_search_query(request)
 
         filters = {
             "status": ReportStatus.OPEN,
@@ -197,8 +213,11 @@ class ReportListCreateView(APIView):
             base_qs = (
                 Report.objects.select_related("category", "location")
                 .filter(**filters)
-                .order_by("-created_at", "-id")
             )
+            if q_search:
+                for term in q_search.split():
+                    base_qs = base_qs.filter(item_name__icontains=term)
+            base_qs = base_qs.order_by("-created_at", "-id")
             total = base_qs.count()
             reports = list(base_qs[offset : offset + limit])
 
@@ -232,11 +251,15 @@ class MyReportListView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
+        q_search = parse_search_query(request)
         reports = (
             Report.objects.select_related("category", "location", "author")
             .filter(author=request.user)
-            .order_by("-created_at", "-id")
         )
+        if q_search:
+            for term in q_search.split():
+                reports = reports.filter(item_name__icontains=term)
+        reports = reports.order_by("-created_at", "-id")
         return Response(
             OwnerReportSerializer(reports, many=True, context={"request": request}).data
         )

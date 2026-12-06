@@ -268,6 +268,45 @@ class PublicReportListAndDetailTests(BaseReportAPITestCase):
             expires_at=timezone.now() - timedelta(minutes=1),
         )
 
+    def test_public_list_search_by_item_name(self):
+        # Pencarian parsial & case-insensitive ("mac" -> "Charger MacBook")
+        res = self.client.get("/api/v1/reports", {"q": "mac"})
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.assertEqual([item["id"] for item in res.data["data"]], [self.open_lost.id])
+
+        # Multi-kata acak ("hitam tas" -> "Tas Ransel Hitam")
+        res_multi = self.client.get("/api/v1/reports", {"q": "hitam tas"})
+        self.assertEqual(res_multi.status_code, status.HTTP_200_OK)
+        self.assertEqual([item["id"] for item in res_multi.data["data"]], [self.open_found.id])
+
+        # Gabung dengan filter lain yang tidak cocok -> hasil kosong
+        res_empty = self.client.get("/api/v1/reports", {"q": "macbook", "type": "FOUND"})
+        self.assertEqual(res_empty.status_code, status.HTTP_200_OK)
+        self.assertEqual(res_empty.data["data"], [])
+        self.assertEqual(res_empty.data["pagination"]["total"], 0)
+
+        # Tidak boleh membocorkan laporan RETURNED / REMOVED / EXPIRED meski namanya cocok
+        res_hidden = self.client.get("/api/v1/reports", {"q": "Kunci Motor"})
+        self.assertEqual(res_hidden.status_code, status.HTTP_200_OK)
+        self.assertEqual(res_hidden.data["data"], [])
+
+        # Parameter kosong / hanya spasi diabaikan (tampil semua laporan publik)
+        res_blank = self.client.get("/api/v1/reports", {"q": "   "})
+        self.assertEqual(res_blank.status_code, status.HTTP_200_OK)
+        self.assertEqual(res_blank.data["pagination"]["total"], 2)
+
+    def test_public_list_search_validation_errors(self):
+        # Parameter q berulang -> 400
+        res_dup = self.client.get("/api/v1/reports?q=mac&q=tas")
+        self.assertEqual(res_dup.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(res_dup.data["error"], "Validation failed")
+        self.assertIn("q", res_dup.data["details"])
+
+        # Lebih dari 100 karakter -> 400
+        res_long = self.client.get("/api/v1/reports", {"q": "a" * 101})
+        self.assertEqual(res_long.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("q", res_long.data["details"])
+
     def test_schema_has_no_manage_token_hash(self):
         field_names = {f.name for f in Report._meta.get_fields()}
         self.assertNotIn("manage_token_hash", field_names)
