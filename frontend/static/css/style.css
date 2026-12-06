@@ -501,3 +501,21 @@ body {
   line-height: 1.6;
   margin-bottom: 8px;
 }
+
+/* ===== 15. Tombol bahaya (hapus) & tombol nonaktif ===== */
+.tombol-bahaya {
+  background-color: transparent;
+  border: 1.5px solid #c62828;
+  color: #c62828;
+}
+
+.tombol-bahaya:hover {
+  background-color: #c62828;
+  color: var(--warna-putih);
+}
+
+.tombol:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}

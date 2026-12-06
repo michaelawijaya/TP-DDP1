@@ -1,22 +1,55 @@
 // ===== 1. Pengaturan =====
-// Nanti kalau backend udah jadi, ganti ke API, misalnya "/api/reports/" + id
-const URL_LAPORAN = "../../mock-data/reports.json";
-const URL_KATEGORI = "../../mock-data/categories.json";
-const URL_LOKASI = "../../mock-data/locations.json";
+// Alamat backend Django (Michael). TANPA garis miring di akhir.
+const API = "http://127.0.0.1:8000/api/v1";
+const SERVER = "http://127.0.0.1:8000"; // buat foto yang alamatnya "/uploads/..."
 const FOTO_CADANGAN = "../static/img/placeholder.svg";
+const KUNCI_TOKEN = "token"; // nama tempat token disimpan di localStorage (dipakai juga di login.html nanti)
 
 // ===== 2. Elemen yang mau diisi =====
 const wadah = document.getElementById("isi-detail");
 
-// ===== 3. Fungsi-fungsi bantuan (sama seperti di beranda.js) =====
-async function ambilJSON(url) {
-  const jawaban = await fetch(url);
-  if (!jawaban.ok) {
-    throw new Error("Gagal mengambil " + url);
+// ===== 3. Fungsi-fungsi bantuan =====
+
+// --- Token login (disimpan di browser setelah login) ---
+function ambilToken() {
+  try {
+    return localStorage.getItem(KUNCI_TOKEN);
+  } catch (e) {
+    return null;
   }
-  return jawaban.json();
 }
 
+function hapusToken() {
+  try {
+    localStorage.removeItem(KUNCI_TOKEN);
+  } catch (e) {
+    // abaikan
+  }
+}
+
+// Kirim permintaan ke API. Kalau ada token, ikut dikirim di header.
+// Hasilnya objek jawaban mentah (Response), biar status-nya bisa dicek sendiri.
+function panggilAPI(alamat, pilihan = {}, pakaiToken = true) {
+  const header = {};
+  const token = ambilToken();
+  if (pakaiToken && token) {
+    header["Authorization"] = "Token " + token; // "Token", bukan "Bearer"
+  }
+  return fetch(API + alamat, { ...pilihan, headers: header });
+}
+
+// Ambil pesan error dari jawaban server: { error: "...", details: {...} }
+async function pesanError(jawaban) {
+  try {
+    const isi = await jawaban.json();
+    if (isi.error) return isi.error;
+  } catch (e) {
+    // isinya bukan JSON
+  }
+  return "Server menjawab " + jawaban.status;
+}
+
+// Bikin teks "aman" sebelum dimasukin ke HTML
 function aman(teks) {
   if (teks === null || teks === undefined) return "";
   return String(teks)
@@ -27,9 +60,11 @@ function aman(teks) {
     .replaceAll("'", "&#39;");
 }
 
-// "2026-11-15T09:30:00.000Z" -> "Minggu, 15 November 2026"
-function formatTanggalPanjang(iso) {
-  return new Date(iso).toLocaleDateString("id-ID", {
+// "2026-11-15" atau "2026-11-15T09:30:00Z" -> "Minggu, 15 November 2026"
+function formatTanggalPanjang(tanggal) {
+  // Tanggal tanpa jam ditambah "T00:00:00" supaya dibaca jam lokal (nggak geser hari)
+  const teks = tanggal.length === 10 ? tanggal + "T00:00:00" : tanggal;
+  return new Date(teks).toLocaleDateString("id-ID", {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -37,17 +72,12 @@ function formatTanggalPanjang(iso) {
   });
 }
 
-// "2026-11-15T09:30:00.000Z" -> "16.30" (jam WIB/lokal)
-function formatJam(iso) {
-  return new Date(iso).toLocaleTimeString("id-ID", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
-function cariNama(daftar, id) {
-  const ketemu = daftar.find((item) => item.id === id);
-  return ketemu ? ketemu.name : "Lainnya";
+// Tentukan alamat foto sesuai aturan API:
+// null -> placeholder, "/uploads/..." -> tambah alamat server, "https://..." -> pakai langsung
+function alamatFoto(imageUrl) {
+  if (!imageUrl) return FOTO_CADANGAN;
+  if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) return imageUrl;
+  return SERVER + imageUrl;
 }
 
 // Ubah nomor HP jadi format WhatsApp: "0812-..." / "+62 812..." -> "62812..."
@@ -57,7 +87,7 @@ function nomorWA(nomor) {
   return angka;
 }
 
-// ===== 4. Tampilan pesan (dipakai untuk 404, laporan nonaktif, dan error) =====
+// ===== 4. Tampilan pesan (dipakai untuk 404, selesai, dan error) =====
 function tampilkanPesan(ikon, judul, teks) {
   wadah.innerHTML = `
     <div class="kotak-pesan">
@@ -124,11 +154,35 @@ function buatKontak(lap) {
     </div>`;
 }
 
-// ===== 6. Bikin HTML halaman detail =====
-function buatDetail(lap, namaKategori, namaLokasi) {
-  const foto = lap.imagePath ? lap.imagePath : FOTO_CADANGAN;
+// ===== 6. Kotak khusus pemilik laporan (muncul kalau isOwner === true) =====
+function buatKotakPemilik(lap) {
+  // LOST -> "Returned" (barangnya udah balik), FOUND -> "Claimed" (udah diambil pemiliknya)
+  const teksSelesai = lap.type === "LOST"
+    ? "Tandai sudah kembali (Returned)"
+    : "Tandai sudah diklaim (Claimed)";
+
+  return `
+    <div class="kontak">
+      <h2>Ini laporan kamu</h2>
+      <p class="kontak-tips">
+        Orang lain melihat kontakmu di kotak ini. Kalau barangnya sudah beres,
+        tandai selesai supaya laporan hilang dari beranda.
+      </p>
+      <div class="kontak-tombol">
+        <button type="button" class="tombol tombol-aksen" id="tombol-selesai">${teksSelesai}</button>
+        <button type="button" class="tombol tombol-bahaya" id="tombol-hapus">Hapus laporan</button>
+      </div>
+      <p class="kontak-tips" id="pesan-aksi" role="status"></p>
+    </div>`;
+}
+
+// ===== 7. Bikin HTML halaman detail =====
+function buatDetail(lap) {
+  const foto = alamatFoto(lap.imageUrl);
   const label = lap.type === "LOST" ? "Hilang" : "Ditemukan";
   const kelasBadge = lap.type === "LOST" ? "badge-hilang" : "badge-ditemukan";
+  const namaKategori = lap.category ? lap.category.name : "Lainnya";
+  const namaLokasi = lap.location ? lap.location.name : "-";
   const lokasi = lap.locationDetail
     ? namaLokasi + " · " + lap.locationDetail
     : namaLokasi;
@@ -151,7 +205,10 @@ function buatDetail(lap, namaKategori, namaLokasi) {
           <dd>📍 ${aman(lokasi)}</dd>
 
           <dt>${teksTanggal}</dt>
-          <dd>📅 ${formatTanggalPanjang(lap.incidentDate)}, sekitar pukul ${formatJam(lap.incidentDate)}</dd>
+          <dd>📅 ${formatTanggalPanjang(lap.incidentDate)}</dd>
+
+          <dt>Fakultas pelapor</dt>
+          <dd>🎓 ${aman(lap.faculty || "-")}</dd>
 
           <dt>Dilaporkan</dt>
           <dd>${formatTanggalPanjang(lap.createdAt)}</dd>
@@ -160,14 +217,15 @@ function buatDetail(lap, namaKategori, namaLokasi) {
         <h2 class="detail-subjudul">Deskripsi</h2>
         <p class="detail-deskripsi">${aman(lap.description)}</p>
 
-        ${buatKontak(lap)}
+        ${lap.isOwner === true ? buatKotakPemilik(lap) : buatKontak(lap)}
       </div>
     </article>`;
 }
 
-// ===== 7. Tombol "Salin kontak" =====
+// ===== 8. Tombol "Salin kontak" =====
 function pasangTombolSalin() {
   const tombol = document.getElementById("tombol-salin");
+  if (!tombol) return; // pemilik laporan nggak punya tombol ini
   const nilai = document.getElementById("nilai-kontak").textContent;
 
   tombol.addEventListener("click", async () => {
@@ -184,62 +242,113 @@ function pasangTombolSalin() {
   });
 }
 
-// ===== 8. Fungsi utama =====
+// ===== 9. Tombol-tombol pemilik (selesai & hapus) =====
+function pasangTombolPemilik(lap) {
+  const tombolSelesai = document.getElementById("tombol-selesai");
+  const tombolHapus = document.getElementById("tombol-hapus");
+  const pesanAksi = document.getElementById("pesan-aksi");
+  if (!tombolSelesai) return; // bukan pemilik
+
+  // Jalankan satu aksi ke server, urus error-nya di satu tempat
+  async function jalankanAksi(tombol, alamat, metode) {
+    tombolSelesai.disabled = true;
+    tombolHapus.disabled = true;
+    const teksAsli = tombol.textContent;
+    tombol.textContent = "Memproses…";
+    pesanAksi.textContent = "";
+
+    try {
+      const jawaban = await panggilAPI(alamat, { method: metode });
+
+      // Token kedaluwarsa / nggak valid -> hapus token, suruh login lagi
+      if (jawaban.status === 401) {
+        hapusToken();
+        window.location.href = "login.html";
+        return false;
+      }
+      if (!jawaban.ok) {
+        pesanAksi.textContent = "Gagal: " + (await pesanError(jawaban));
+        return false;
+      }
+      return true; // berhasil (204 dari DELETE nggak punya isi, jadi nggak di-.json())
+    } catch (error) {
+      console.error(error);
+      pesanAksi.textContent = "Gagal terhubung ke server. Coba lagi sebentar.";
+      return false;
+    } finally {
+      tombol.textContent = teksAsli;
+      tombolSelesai.disabled = false;
+      tombolHapus.disabled = false;
+    }
+  }
+
+  tombolSelesai.addEventListener("click", async () => {
+    const yakin = confirm("Tandai laporan ini sudah selesai? Laporan akan hilang dari beranda.");
+    if (!yakin) return;
+    const berhasil = await jalankanAksi(tombolSelesai, "/reports/" + lap.id + "/return", "POST");
+    if (berhasil) {
+      tampilkanPesan("🎉", "Laporan ditandai selesai",
+        "\"" + lap.itemName.trim() + "\" sudah ditandai selesai. Terima kasih sudah memakai Lost & Found UI!");
+    }
+  });
+
+  tombolHapus.addEventListener("click", async () => {
+    const yakin = confirm("Yakin mau menghapus laporan ini? Laporan nggak akan tampil lagi.");
+    if (!yakin) return;
+    const berhasil = await jalankanAksi(tombolHapus, "/reports/" + lap.id, "DELETE");
+    if (berhasil) {
+      tampilkanPesan("🗑️", "Laporan dihapus",
+        "Laporan \"" + lap.itemName.trim() + "\" sudah dihapus.");
+    }
+  });
+}
+
+// ===== 10. Fungsi utama =====
 async function mulaiDetail() {
   // Ambil id dari alamat: detail.html?id=3  ->  "3"
   const params = new URLSearchParams(window.location.search);
-  const id = Number(params.get("id"));
+  const id = params.get("id");
 
-  // Kalau id kosong atau bukan angka -> langsung 404
-  if (!id) {
+  // Kalau id kosong atau bukan angka bulat positif -> langsung 404
+  if (!id || !/^[1-9]\d*$/.test(id)) {
     tampilkanPesan("🔍", "Laporan tidak ditemukan",
       "Alamat halaman ini kurang lengkap. Coba buka laporan dari beranda, ya.");
     return;
   }
 
   try {
-    const [laporan, kategori, lokasi] = await Promise.all([
-      ambilJSON(URL_LAPORAN),
-      ambilJSON(URL_KATEGORI),
-      ambilJSON(URL_LOKASI),
-    ]);
+    // Kirim token (kalau ada) supaya server tahu kita pemiliknya atau bukan
+    let jawaban = await panggilAPI("/reports/" + id);
 
-    const lap = laporan.find((item) => item.id === id);
+    // Token basi -> buang, lalu coba lagi tanpa token (halaman ini boleh dilihat tanpa login)
+    if (jawaban.status === 401) {
+      hapusToken();
+      jawaban = await panggilAPI("/reports/" + id, {}, false);
+    }
 
-    // Id nggak ada di data -> 404
-    if (!lap) {
+    // 404 = nggak ada, sudah RETURNED, dihapus, atau kedaluwarsa (server nggak bedain)
+    if (jawaban.status === 404) {
       tampilkanPesan("🔍", "Laporan tidak ditemukan",
-        "Mungkin laporannya sudah dihapus, atau alamatnya salah ketik.");
+        "Laporan ini mungkin sudah selesai, dihapus, atau kedaluwarsa. Coba cari laporan lain, ya.");
       return;
     }
 
-    // Laporan ada tapi sudah nggak aktif -> jangan tampilkan kontak
-    const sudahLewat = new Date(lap.expiresAt) <= new Date();
-    if (lap.status === "RETURNED") {
-      tampilkanPesan("🎉", "Barang ini sudah kembali ke pemiliknya",
-        "Laporan \"" + lap.itemName.trim() + "\" sudah selesai. Terima kasih sudah membantu!");
-      return;
-    }
-    if (lap.status !== "OPEN" || sudahLewat) {
-      tampilkanPesan("⏳", "Laporan ini sudah tidak aktif",
-        "Laporan ini sudah kedaluwarsa atau ditutup oleh pelapornya.");
-      return;
+    if (!jawaban.ok) {
+      throw new Error(await pesanError(jawaban));
     }
 
-    // Semua aman -> tampilkan detail
+    const lap = await jawaban.json();
+
     document.title = lap.itemName.trim() + " · Lost & Found UI";
-    wadah.innerHTML = buatDetail(
-      lap,
-      cariNama(kategori, lap.categoryId),
-      cariNama(lokasi, lap.locationId)
-    );
+    wadah.innerHTML = buatDetail(lap);
     pasangTombolSalin();
+    pasangTombolPemilik(lap);
   } catch (error) {
     console.error(error);
     tampilkanPesan("⚠️", "Gagal memuat laporan",
-      "Pastikan halaman dibuka lewat server lokal (http://localhost:8000), lalu coba muat ulang.");
+      "Pastikan server backend jalan di http://127.0.0.1:8000, lalu coba muat ulang.");
   }
 }
 
-// ===== 9. Jalankan! =====
+// ===== 11. Jalankan! =====
 mulaiDetail();
