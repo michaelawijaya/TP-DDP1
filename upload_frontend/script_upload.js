@@ -13,12 +13,12 @@
   const reportUrl = (id) => REPORTS_URL + "/" + encodeURIComponent(id);
 
   // [Fitur: Dropdown dari JSON] file sumber isi dropdown Kategori & Lokasi.
-  const OPTIONS_URL = "options.json";
+  const OPTIONS_URL = "Library_upload.json";
 
   // Nama halaman tujuan.
-  const SUCCESS_PAGE = "success.html"; // setelah laporan terkirim
-  const EDIT_PAGE = "edit.html"; // tautan "Edit laporan ini"
-  const HOME_PAGE = "index.html"; // setelah laporan dihapus
+  const SUCCESS_PAGE = "UploadSuccess_html.html"; // setelah laporan terkirim
+  const EDIT_PAGE = "editUpload_html.html"; // tautan "Edit laporan ini"
+  const HOME_PAGE = "upload_html.html"; // setelah laporan dihapus
 
   // [Fitur: Validasi foto] hanya JPG/PNG/WebP, maksimal 5 MB.
   const PHOTO_RULES = {
