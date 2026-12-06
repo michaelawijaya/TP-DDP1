@@ -4,17 +4,17 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <title>
-   #Buat laporan &mdash; Lost &amp; Found
+   Buat laporan &mdash; Lost &amp; Found
   </title>
   <link rel="stylesheet" href="upload_css.css">
  </head>
  <body>
   <header class="site-header">
    <div class="container">
-    <a class="brand" href="upload_css.css">
+    <a class="brand" href="index.html">
      <span aria-hidden="true" class="brand-hole">
      </span>
-     #Lost &amp; Found
+     Lost &amp; Found
     </a>
    </div>
   </header>
@@ -22,42 +22,42 @@
    <div class="ticket">
     <div class="ticket-head">
      <h1>
-       #Kehilangan atau menemukan barang?
+       Kehilangan atau menemukan barang?
      </h1>
     </div>
     <p class="lead">
-     #Isi laporan di bawah supaya pemilik dan penemu barang bisa saling terhubung.
+     Isi laporan di bawah supaya pemilik dan penemu barang bisa saling terhubung.
     </p>
    </div>
    <form action="/reports" class="report-form" enctype="multipart/form-data" id="report-form" method="post">
-    #<!--
+    <!--
         [Fitur: Pilih Lost/Found]
         Dua radio bernama "type". Saat dipilih, CSS otomatis mengganti warna form
         serta label tanggal/lokasi (lihat style.css). Nilai terkirim: "lost" atau "found".
       -->
     <fieldset aria-describedby="type-error" class="field">
      <legend>
-      #Jenis laporan
+      Jenis laporan
      </legend>
      <div class="segmented">
       <label class="segment">
        <input id="type-lost" name="type" required="" type="radio" value="lost"/>
        <span class="segment-lost">
-        #Barang hilang (Lost)
+        Barang hilang (Lost)
        </span>
       </label>
       <label class="segment">
        <input id="type-found" name="type" required="" type="radio" value="found"/>
        <span class="segment-found">
-        #Barang ditemukan (Found)
+        Barang ditemukan (Found)
        </span>
       </label>
      </div>
      <p class="error" id="type-error">
-      #Pilih jenis laporan: hilang atau ditemukan.
+      Pilih jenis laporan: hilang atau ditemukan.
      </p>
     </fieldset>
-     #<!-- [Fitur: Nama barang] wajib, 3–100 karakter (dibatasi atribut minlength & maxlength) -->
+     <!-- [Fitur: Nama barang] wajib, 3–100 karakter (dibatasi atribut minlength & maxlength) -->
     <div class="field">
       <label for="description">
       Deskripsi
@@ -71,7 +71,7 @@
      </p>
     </div>
     <div class="row">
-     # <!--
+      <!--
           [Fitur: Kategori — dropdown dari JSON]
           Pilihan di bawah adalah salinan statis dari options.json.
           Supaya benar-benar dari JSON: kosongkan <option> selain yang pertama, lalu
@@ -112,87 +112,87 @@
        Pilih kategori barang.
       </p>
      </div>
-     #<!--
-          #[Fitur: Lokasi — dropdown dari JSON] sama seperti kategori (salinan statis dari options.json).
+     <!--
+          [Fitur: Lokasi — dropdown dari JSON] sama seperti kategori (salinan statis dari options.json).
           Label berganti otomatis: "Lokasi" → "Lokasi hilang" / "Lokasi ditemukan" sesuai pilihan Lost/Found.
         -->
      <div class="field">
       <label for="location">
        <span class="label-neutral">
-        #Lokasi
+        Lokasi
        </span>
        <span class="label-lost">
         #Lokasi hilang
        </span>
        <span class="label-found">
-        #Lokasi ditemukan
+        Lokasi ditemukan
        </span>
       </label>
       <select aria-describedby="location-error" id="location" name="location" required="">
        <option value="">
-        #Pilih lokasi&hellip;
+        Pilih lokasi&hellip;
        </option>
        <option value="main-building">
-        #Gedung 
+        Gedung 
        </option>
        <option value="library">
-        #Perpustakaan
+        Perpustakaan
        </option>
        <option value="canteen">
-        #Kantin
+        Kantin
        </option>
        <option value="parking">
-        #Parkiran
+        Parkiran
        </option>
        <option value="mosque">
-        #Masjid / musala
+        Masjid / musala
        </option>
        <option value="garden">
-        #Taman
+        Taman
        </option>
        <option value="transport">
-        #Transportasi umum
+        Transportasi umum
        </option>
        <option value="others">
-        #Lainnya
+        Lainnya
        </option>
       </select>
       <p class="error" id="location-error">
-       #Pilih lokasi.
+       Pilih lokasi.
       </p>
      </div>
     </div>
-    #<!-- [Fitur: Detail lokasi] opsional, maksimal 200 karakter -->
+    <!-- [Fitur: Detail lokasi] opsional, maksimal 200 karakter -->
     <div class="field">
      <label for="location_detail">
-      #Detail lokasi
+      Detail lokasi
       <span class="optional">
-       #(opsional)
+       (opsional)
       </span>
      </label>
      <input aria-describedby="location_detail-hint location_detail-error" autocomplete="off" id="location_detail" maxlength="200" name="location_detail" type="text"/>
      <p class="hint" id="location_detail-hint">
-      #Contoh: lantai 2 dekat tangga, meja paling pojok. Maksimal 200 karakter.
+      Contoh: lantai 2 dekat tangga, meja paling pojok. Maksimal 200 karakter.
      </p>
      <p class="error" id="location_detail-error">
-      #Detail lokasi maksimal 200 karakter.
+      Detail lokasi maksimal 200 karakter.
      </p>
     </div>
     <div class="field">
      <label for="date">
       <span class="label-neutral">
-       #Tanggal kejadian
+       Tanggal kejadian
       </span>
       <span class="label-lost">
-       #Tanggal hilang
+       Tanggal hilang
       </span>
       <span class="label-found">
-       #Tanggal ditemukan
+       Tanggal ditemukan
       </span>
      </label>
      <input aria-describedby="date-error" id="date" name="date" required="" type="date"/>
      <p class="error" id="date-error">
-      #Pilih tanggal yang valid (tidak boleh di masa depan).
+      Pilih tanggal yang valid (tidak boleh di masa depan).
      </p>
     </div>
     <!--
@@ -201,33 +201,33 @@
       -->
     <div class="field">
      <label for="photo">
-      #Foto
+      Foto
       <span class="optional">
-       #(opsional)
+       (opsional)
       </span>
      </label>
      <input accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-describedby="photo-hint photo-error" id="photo" name="photo" type="file"/>
      <p class="hint" id="photo-hint">
-      #JPG, PNG, atau WebP, maksimal 5 MB.
+      JPG, PNG, atau WebP, maksimal 5 MB.
      </p>
      <div class="photo-preview" hidden="" id="photo-preview">
       <img alt="Pratinjau foto yang akan dikirim" id="photo-preview-img"/>
      </div>
      <p class="error" id="photo-error">
-      #Foto harus JPG, PNG, atau WebP dan maksimal 5 MB.
+      Foto harus JPG, PNG, atau WebP dan maksimal 5 MB.
      </p>
     </div>
     <!-- [Fitur: Nama pelapor] wajib, 2–50 karakter -->
     <div class="field">
      <label for="reporter_name">
-      #Nama
+      Nama
      </label>
      <input aria-describedby="reporter_name-hint reporter_name-error" autocomplete="name" id="reporter_name" maxlength="50" minlength="2" name="reporter_name" required="" type="text"/>
      <p class="hint" id="reporter_name-hint">
       2&ndash;50 karakter.
      </p>
      <p class="error" id="reporter_name-error">
-      #Nama wajib diisi, 2&ndash;50 karakter.
+      Nama wajib diisi, 2&ndash;50 karakter.
      </p>
     </div>
     <!--
@@ -237,57 +237,57 @@
     <div class="row row-contact">
      <div class="field">
       <label for="contact_method">
-       #Cara kontak
+       Cara kontak
       </label>
       <select aria-describedby="contact_method-error" id="contact_method" name="contact_method" required="">
        <option value="">
-        #Pilih&hellip;
+        Pilih&hellip;
        </option>
        <option value="email">
-        #Email
+        Email
        </option>
        <option value="phone">
-        #Nomor HP
+        Nomor HP
        </option>
        <option value="line">
-        #LINE
+        LINE
        </option>
        <option value="discord">
-        #Discord
+        Discord
        </option>
       </select>
       <p class="error" id="contact_method-error">
-       #Pilih cara kontak.
+       Pilih cara kontak.
       </p>
      </div>
      <div class="field">
       <label for="contact_value">
-       #Isi kontak
+       Isi kontak
       </label>
       <input aria-describedby="contact_value-hint contact_value-error" autocomplete="off" id="contact_value" maxlength="100" name="contact_value" required="" type="text"/>
       <p class="hint contact-hint contact-hint-default" id="contact_value-hint">
-       #Pilih cara kontak dulu.
+       Pilih cara kontak dulu.
       </p>
       <p class="hint contact-hint contact-hint-email">
-       #Contoh: nama@email.com
+       Contoh: nama@email.com
       </p>
       <p class="hint contact-hint contact-hint-phone">
-       #Contoh: 08123456789 atau +628123456789
+       Contoh: 08123456789 atau +628123456789
       </p>
       <p class="hint contact-hint contact-hint-line">
-       #ID LINE, 4&ndash;20 karakter: huruf, angka, titik, strip, garis bawah.
+       ID LINE, 4&ndash;20 karakter: huruf, angka, titik, strip, garis bawah.
       </p>
       <p class="hint contact-hint contact-hint-discord">
-       #Username Discord, contoh: budi_santoso
+       Username Discord, contoh: budi_santoso
       </p>
       <p class="error" id="contact_value-error">
-       #Kontak wajib diisi dengan format yang sesuai cara kontak.
+       Kontak wajib diisi dengan format yang sesuai cara kontak.
       </p>
      </div>
     </div>
     <div class="form-actions">
      <button class="btn btn-primary" type="submit">
-      #Kirim laporan
+      Kirim laporan
      </button>
     </div>
    </form>
