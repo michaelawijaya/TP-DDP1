@@ -519,3 +519,111 @@ body {
   cursor: not-allowed;
   transform: none;
 }
+
+/* ===== 16. Form akun (login & daftar) ===== */
+.form-akun {
+  background-color: var(--warna-putih);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-akun h1 {
+  font-size: 1.6rem;
+  color: var(--warna-utama);
+}
+
+.form-akun-sub {
+  color: var(--warna-teks-pudar);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.form-kolom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-kolom input,
+.form-kolom select {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 10px 12px;
+  border: 1px solid #d6d3cc;
+  border-radius: 8px;
+  background-color: var(--warna-putih);
+  color: var(--warna-teks);
+}
+
+.form-kolom input:focus,
+.form-kolom select:focus {
+  outline: 2px solid var(--warna-aksen);
+  border-color: transparent;
+}
+
+.form-akun .tombol {
+  font-family: inherit;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+}
+
+.pesan-form {
+  color: #c62828;
+  font-size: 0.9rem;
+}
+
+.pesan-form:empty {
+  display: none; /* sembunyi kalau belum ada pesan */
+}
+
+.form-akun-bawah {
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.form-akun-bawah a {
+  color: var(--warna-utama);
+  font-weight: 600;
+}
+
+/* ===== 17. Halaman Laporan Saya (badge status) ===== */
+.kartu-badge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.status-aktif {
+  background-color: #e3f0ed;
+  color: var(--warna-utama);
+}
+
+.status-selesai {
+  background-color: #fff1de;
+  color: #9a5b00;
+}
+
+.status-expired,
+.status-dihapus {
+  background-color: #ecebe8;
+  color: var(--warna-teks-pudar);
+}
+
+/* Laporan yang sudah tidak aktif: agak pudar & nggak bisa diklik */
+.kartu-nonaktif {
+  opacity: 0.65;
+}
+
+.kartu-nonaktif:hover {
+  transform: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}

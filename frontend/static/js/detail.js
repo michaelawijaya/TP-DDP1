@@ -263,7 +263,8 @@ function pasangTombolPemilik(lap) {
       // Token kedaluwarsa / nggak valid -> hapus token, suruh login lagi
       if (jawaban.status === 401) {
         hapusToken();
-        window.location.href = "login.html";
+        // Habis login, balik lagi ke laporan ini
+        window.location.href = "login.html?kembali=" + encodeURIComponent("detail.html?id=" + lap.id);
         return false;
       }
       if (!jawaban.ok) {
