@@ -50,7 +50,7 @@
   const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
 
   function authHeaders() {
-    const token = localStorage.getItem("auth_token");
+    const token = localStorage.getItem("token");
     return token ? { Authorization: "Token " + token } : {};
   }
 
@@ -113,7 +113,7 @@
     const data = await response.json().catch(() => null);
 
     if (response.status === 401) {
-      localStorage.removeItem("auth_token");
+      localStorage.removeItem("token");
       throw new ApiError("Sesi login habis atau kamu belum login. Silakan login terlebih dahulu.", 401);
     }
 
@@ -266,13 +266,20 @@
     // ----------------------------------------------------------
     // DROPDOWN KATEGORI & LOKASI DARI API
     // ----------------------------------------------------------
+    function extractList(res, key) {
+      if (Array.isArray(res)) return res;
+      if (res && Array.isArray(res.data)) return res.data;
+      if (res && Array.isArray(res[key])) return res[key];
+      return [];
+    }
+
     function fillSelect(select, items, placeholderText) {
       if (!select || !Array.isArray(items)) return;
       const current = select.value;
       const placeholder = new Option(placeholderText, "");
       const options = items
-        .filter((item) => item && item.id != null && item.name)
-        .map((item) => new Option(item.name, String(item.id)));
+        .filter((item) => item && item.id != null && (item.name || item.label || item.nama))
+        .map((item) => new Option(item.name || item.label || item.nama, String(item.id)));
       select.replaceChildren(placeholder, ...options);
       setSelectValue(select, current);
     }
@@ -284,12 +291,13 @@
 
     async function loadOptions() {
       try {
-        const [categories, locations] = await Promise.all([
+        const [catRes, locRes] = await Promise.all([
           api.getCategories(),
           api.getLocations(),
         ]);
-        fillSelect(ctl("categoryId"), categories, "Pilih kategori…");
-        fillSelect(ctl("locationId"), locations, "Pilih lokasi…");
+        console.log("Categories:", catRes, "Locations:", locRes);
+        fillSelect(ctl("categoryId"), extractList(catRes, "categories"), "Pilih kategori…");
+        fillSelect(ctl("locationId"), extractList(locRes, "locations"), "Pilih lokasi…");
       } catch (err) {
         showAlert(pageAlert, "Gagal memuat daftar kategori/lokasi dari server: " + err.message, "error");
       }
