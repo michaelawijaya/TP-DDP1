@@ -1,78 +1,78 @@
 [
   {
     "id": 1,
-    "name": "Classroom"
+    "name": "Ruang Kelas"
   },
   {
     "id": 2,
-    "name": "Canteen"
+    "name": "Kantin"
   },
   {
     "id": 3,
-    "name": "Student Lounge"
+    "name": "Lounge Mahasiswa"
   },
   {
     "id": 4,
-    "name": "Auditorium & Hall"
+    "name": "Auditorium & Aula"
   },
   {
     "id": 5,
-    "name": "Parking Area"
+    "name": "Area Parkir"
   },
   {
     "id": 6,
-    "name": "Place of Worship"
+    "name": "Tempat Ibadah"
   },
   {
     "id": 7,
-    "name": "Laboratory"
+    "name": "Laboratorium"
   },
   {
     "id": 8,
-    "name": "Restroom"
+    "name": "Toilet"
   },
   {
     "id": 9,
-    "name": "Corridor & Stairs"
+    "name": "Koridor & Tangga"
   },
   {
     "id": 10,
-    "name": "Elevator"
+    "name": "Lift"
   },
   {
     "id": 11,
-    "name": "Lobby & Reception"
+    "name": "Lobi & Resepsionis"
   },
   {
     "id": 12,
-    "name": "Academic & Admin Office"
+    "name": "Kantor Akademik & Administrasi"
   },
   {
     "id": 13,
-    "name": "Student Organization Room"
+    "name": "Ruang Organisasi Mahasiswa"
   },
   {
     "id": 14,
-    "name": "Sports Facility"
+    "name": "Fasilitas Olahraga"
   },
   {
     "id": 15,
-    "name": "Campus Shuttle Stop"
+    "name": "Halte Shuttle Kampus"
   },
   {
     "id": 16,
-    "name": "Garden & Gazebo"
+    "name": "Taman & Gazebo"
   },
   {
     "id": 17,
-    "name": "Print Shop & Store"
+    "name": "Percetakan & Toko"
   },
   {
     "id": 18,
-    "name": "Security Post"
+    "name": "Pos Satpam"
   },
   {
     "id": 19,
-    "name": "Other Location"
+    "name": "Lokasi Lainnya"
   }
 ]
