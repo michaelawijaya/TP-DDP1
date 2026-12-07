@@ -24,14 +24,6 @@
 /* Atribut hidden harus selalu menang atas display bawaan komponen lain */
 [hidden] { display: none !important; }
 
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: "Avenir Next", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
-  line-height: 1.55;
-}
-
 .container { max-width: 680px; margin: 0 auto; padding: 0 1rem 3rem; }
 
 h1, h2 { line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 0.5rem; }
@@ -40,34 +32,14 @@ h2 { font-size: 1.15rem; }
 
 /* ---------- Header ---------- */
 .site-header { padding: 1rem 0 0; }
-.site-header .container { padding-bottom: 0; }
+.site-header main.container { padding-bottom: 0; }
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
 }
 /* Lubang tali pada label barang */
 .brand-hole {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2.5px solid var(--ink);
-  background: var(--paper);
-}
-
-/* ---------- Kartu judul bergaya tiket ---------- */
-.ticket {
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 1.5rem 1.5rem 1.25rem;
-  margin: 1.25rem 0 1rem;
-  box-shadow: var(--shadow);
-}
-.ticket-head {
-  position: relative;
   padding-bottom: 1.1rem;
   border-bottom: 2px dashed var(--line); /* garis perforasi */
 }
