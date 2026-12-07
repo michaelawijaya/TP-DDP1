@@ -1,66 +1,66 @@
 [
   {
     "id": 1,
-    "name": "Electronics"
+    "name": "Elektronik"
   },
   {
     "id": 2,
-    "name": "Bags & Wallets"
+    "name": "Tas & Dompet"
   },
   {
     "id": 3,
-    "name": "Keys & Cards"
+    "name": "Kunci & Kartu"
   },
   {
     "id": 4,
-    "name": "Clothing & Accessories"
+    "name": "Pakaian & Aksesoris"
   },
   {
     "id": 5,
-    "name": "Books & Stationery"
+    "name": "Buku & Alat Tulis"
   },
   {
     "id": 6,
-    "name": "Chargers & Cables"
+    "name": "Charger & Kabel"
   },
   {
     "id": 7,
-    "name": "Audio & Wearables"
+    "name": "Audio & Perangkat Wearable"
   },
   {
     "id": 8,
-    "name": "Tumblers & Drinkware"
+    "name": "Tumbler & Peralatan Minum"
   },
   {
     "id": 9,
-    "name": "Eyewear"
+    "name": "Kacamata"
   },
   {
     "id": 10,
-    "name": "Umbrellas"
+    "name": "Payung"
   },
   {
     "id": 11,
-    "name": "Helmets & Riding Gear"
+    "name": "Helm & Perlengkapan Berkendara"
   },
   {
     "id": 12,
-    "name": "Jewelry & Watches"
+    "name": "Perhiasan & Jam Tangan"
   },
   {
     "id": 13,
-    "name": "Personal Care & Cosmetics"
+    "name": "Perawatan Pribadi & Kosmetik"
   },
   {
     "id": 14,
-    "name": "Sports & Hobby Gear"
+    "name": "Perlengkapan Olahraga & Hobi"
   },
   {
     "id": 15,
-    "name": "Medical & Health Items"
+    "name": "Barang Medis & Kesehatan"
   },
   {
     "id": 16,
-    "name": "Others"
+    "name": "Lainnya"
   }
 ]
