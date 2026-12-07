@@ -10,9 +10,9 @@
   const REPORTS_URL = API_BASE + "/reports";
   const reportUrl = (id) => REPORTS_URL + "/" + encodeURIComponent(id);
 
-  const SUCCESS_PAGE = "UploadSuccess_html.html";
-  const EDIT_PAGE = "editUpload_html.html";
-  const HOME_PAGE = "upload_html.html";
+  const SUCCESS_PAGE = "uploadsuccesshtml.html";
+  const EDIT_PAGE = "edituploadhtml.html";
+  const HOME_PAGE = "uploadhtml.html";
   const LOGIN_PAGE = "login.html"; // sesuaikan dengan nama file halaman login kamu
 
   const PHOTO_RULES = {
