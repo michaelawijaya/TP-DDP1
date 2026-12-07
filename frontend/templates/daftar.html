@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar · Lost &amp; Found UI</title>
+
+  <!-- Font Poppins dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS kita (sama dengan halaman lain) -->
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="index.html" class="navbar-logo">Lost<span>&amp;</span>Found</a>
+    <nav>
+      <ul class="navbar-menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="upload.html">Laporkan Barang</a></li>
+        <li><a href="laporan-saya.html">Laporan Saya</a></li>
+        <li><a href="login.html" class="btn-masuk">Masuk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== FORM DAFTAR ===== -->
+  <main class="konten">
+    <form id="form-daftar" class="form-akun" novalidate>
+      <h1>Daftar</h1>
+      <p class="form-akun-sub">
+        Bikin akun supaya bisa melaporkan barang. Kontakmu akan ditampilkan
+        di laporan, supaya orang lain bisa menghubungimu.
+      </p>
+
+      <label class="form-kolom">
+        Username
+        <input type="text" id="input-username" autocomplete="username" maxlength="30">
+        <span class="petunjuk">3–30 karakter: huruf, angka, titik, atau garis bawah (_).</span>
+        <span class="pesan-kolom" id="galat-username"></span>
+      </label>
+
+      <label class="form-kolom">
+        Password
+        <input type="password" id="input-password" autocomplete="new-password">
+        <span class="petunjuk">Minimal 8 karakter.</span>
+        <span class="pesan-kolom" id="galat-password"></span>
+      </label>
+
+      <label class="form-kolom">
+        Ulangi password
+        <input type="password" id="input-password2" autocomplete="new-password">
+        <span class="pesan-kolom" id="galat-password2"></span>
+      </label>
+
+      <label class="form-kolom">
+        Nama lengkap
+        <input type="text" id="input-nama" autocomplete="name" maxlength="100">
+        <span class="pesan-kolom" id="galat-nama"></span>
+      </label>
+
+      <label class="form-kolom">
+        Fakultas
+        <select id="input-fakultas">
+          <option value="">Pilih fakultas</option>
+          <option>Fakultas Ekonomi dan Bisnis</option>
+          <option>Fakultas Farmasi</option>
+          <option>Fakultas Hukum</option>
+          <option>Fakultas Ilmu Administrasi</option>
+          <option>Fakultas Ilmu Keperawatan</option>
+          <option>Fakultas Ilmu Komputer</option>
+          <option>Fakultas Ilmu Pengetahuan Budaya</option>
+          <option>Fakultas Ilmu Sosial dan Ilmu Politik</option>
+          <option>Fakultas Kedokteran</option>
+          <option>Fakultas Kedokteran Gigi</option>
+          <option>Fakultas Kesehatan Masyarakat</option>
+          <option>Fakultas Matematika dan Ilmu Pengetahuan Alam</option>
+          <option>Fakultas Psikologi</option>
+          <option>Fakultas Teknik</option>
+          <option>Program Pendidikan Vokasi</option>
+          <option>Sekolah Ilmu Lingkungan</option>
+          <option>Sekolah Kajian Stratejik dan Global</option>
+          <option>Lainnya</option>
+        </select>
+        <span class="pesan-kolom" id="galat-fakultas"></span>
+      </label>
+
+      <label class="form-kolom">
+        Cara dihubungi
+        <select id="input-cara">
+          <option value="WHATSAPP">WhatsApp</option>
+          <option value="LINE">LINE</option>
+          <option value="PHONE">Telepon / SMS</option>
+          <option value="EMAIL">Email</option>
+          <option value="DISCORD">Discord</option>
+        </select>
+      </label>
+
+      <label class="form-kolom">
+        <span id="label-kontak">Nomor WhatsApp</span>
+        <input type="text" id="input-kontak" maxlength="100">
+        <span class="petunjuk" id="petunjuk-kontak"></span>
+        <span class="pesan-kolom" id="galat-kontak"></span>
+      </label>
+
+      <!-- Pesan error umum (misal server mati) -->
+      <p id="pesan-form" class="pesan-form" role="alert"></p>
+
+      <button type="submit" id="tombol-daftar" class="tombol tombol-aksen">Daftar</button>
+
+      <p class="form-akun-bawah">
+        Sudah punya akun? <a href="login.html">Masuk di sini</a>
+      </p>
+    </form>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 Tim TP-DDP1 · Fasilkom UI</p>
+    <p>Website Lost and Found Universitas Indonesia</p>
+  </footer>
+
+  <script src="../static/js/daftar.js"></script>
+</body>
+</html>

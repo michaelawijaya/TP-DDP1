@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk · Lost &amp; Found UI</title>
+
+  <!-- Font Poppins dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS kita (sama dengan halaman lain) -->
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="index.html" class="navbar-logo">Lost<span>&amp;</span>Found</a>
+    <nav>
+      <ul class="navbar-menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="upload.html">Laporkan Barang</a></li>
+        <li><a href="laporan-saya.html">Laporan Saya</a></li>
+        <li><a href="login.html" class="btn-masuk">Masuk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== FORM MASUK ===== -->
+  <main class="konten">
+    <form id="form-masuk" class="form-akun" novalidate>
+      <h1>Masuk</h1>
+      <p class="form-akun-sub">Masuk untuk melaporkan barang dan mengelola laporanmu.</p>
+
+      <label class="form-kolom">
+        Username
+        <input type="text" id="input-username" autocomplete="username" required>
+      </label>
+
+      <label class="form-kolom">
+        Password
+        <input type="password" id="input-password" autocomplete="current-password" required>
+      </label>
+
+      <!-- Pesan error muncul di sini -->
+      <p id="pesan-form" class="pesan-form" role="alert"></p>
+
+      <button type="submit" id="tombol-masuk" class="tombol tombol-aksen">Masuk</button>
+
+      <p class="form-akun-bawah">
+        Belum punya akun? <a href="daftar.html">Daftar di sini</a>
+      </p>
+    </form>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 Tim TP-DDP1 · Fasilkom UI</p>
+    <p>Website Lost and Found Universitas Indonesia</p>
+  </footer>
+
+  <script src="../static/js/login.js"></script>
+</body>
+</html>
