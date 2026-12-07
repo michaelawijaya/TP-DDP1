@@ -10,9 +10,9 @@
   const REPORTS_URL = API_BASE + "/reports";
   const reportUrl = (id) => REPORTS_URL + "/" + encodeURIComponent(id);
 
-  const SUCCESS_PAGE = "upsuccesshtml.html";
-  const EDIT_PAGE = "edituphtml.html";
-  const HOME_PAGE = "uploadhtml.html";
+  const SUCCESS_PAGE = "upsuccess.html";
+  const EDIT_PAGE = "editup.html";
+  const HOME_PAGE = "upload.html";
 
   const PHOTO_RULES = {
     types: ["image/jpeg", "image/png", "image/webp"],
