@@ -13,7 +13,6 @@
   const SUCCESS_PAGE = "uploadsuccesshtml.html";
   const EDIT_PAGE = "edituploadhtml.html";
   const HOME_PAGE = "uploadhtml.html";
-  const LOGIN_PAGE = "login.html"; // sesuaikan dengan nama file halaman login kamu
 
   const PHOTO_RULES = {
     types: ["image/jpeg", "image/png", "image/webp"],
