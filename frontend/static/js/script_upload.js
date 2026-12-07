@@ -10,7 +10,7 @@
   const REPORTS_URL = API_BASE + "/reports";
   const reportUrl = (id) => REPORTS_URL + "/" + encodeURIComponent(id);
 
-  const SUCCESS_PAGE = "upsuccess.html";
+  const SUCCESS_PAGE = "upsucces.html";
   const EDIT_PAGE = "editup.html";
   const HOME_PAGE = "upload.html";
 
