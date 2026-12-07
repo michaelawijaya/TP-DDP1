@@ -1,34 +1,78 @@
 [
   {
     "id": 1,
-    "name": "Gedung Fasilkom"
+    "name": "Ruang Kelas"
   },
   {
     "id": 2,
-    "name": "Classroom"
+    "name": "Kantin"
   },
   {
     "id": 3,
-    "name": "Canteen"
+    "name": "Lounge Mahasiswa"
   },
   {
     "id": 4,
-    "name": "Student Lounge"
+    "name": "Auditorium & Aula"
   },
   {
     "id": 5,
-    "name": "Auditorium"
+    "name": "Area Parkir"
   },
   {
     "id": 6,
-    "name": "Parking Lot"
+    "name": "Tempat Ibadah"
   },
   {
     "id": 7,
-    "name": "Mosque"
+    "name": "Laboratorium"
   },
   {
     "id": 8,
-    "name": "Others"
+    "name": "Toilet"
+  },
+  {
+    "id": 9,
+    "name": "Koridor & Tangga"
+  },
+  {
+    "id": 10,
+    "name": "Lift"
+  },
+  {
+    "id": 11,
+    "name": "Lobi & Resepsionis"
+  },
+  {
+    "id": 12,
+    "name": "Kantor Akademik & Administrasi"
+  },
+  {
+    "id": 13,
+    "name": "Ruang Organisasi Mahasiswa"
+  },
+  {
+    "id": 14,
+    "name": "Fasilitas Olahraga"
+  },
+  {
+    "id": 15,
+    "name": "Halte Shuttle Kampus"
+  },
+  {
+    "id": 16,
+    "name": "Taman & Gazebo"
+  },
+  {
+    "id": 17,
+    "name": "Percetakan & Toko"
+  },
+  {
+    "id": 18,
+    "name": "Pos Satpam"
+  },
+  {
+    "id": 19,
+    "name": "Lokasi Lainnya"
   }
 ]
