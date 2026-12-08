@@ -1,7 +1,7 @@
 // ===== 1. Pengaturan =====
 // Alamat backend Django (Michael). TANPA garis miring di akhir.
-const API = "http://127.0.0.1:8000/api/v1";
-const SERVER = "http://127.0.0.1:8000"; // buat foto yang alamatnya "/uploads/..."
+const API = "https://bliss54321.pythonanywhere.com/api/v1";
+const SERVER = "https://bliss54321.pythonanywhere.com"; // buat foto yang alamatnya "/uploads/..."
 const FOTO_CADANGAN = "../static/img/placeholder.svg";
 const KUNCI_TOKEN = "token"; // nama tempat token disimpan di localStorage (dipakai juga di login.html nanti)
 
@@ -347,7 +347,7 @@ async function mulaiDetail() {
   } catch (error) {
     console.error(error);
     tampilkanPesan("⚠️", "Gagal memuat laporan",
-      "Pastikan server backend jalan di http://127.0.0.1:8000, lalu coba muat ulang.");
+      "Pastikan server backend jalan di https://bliss54321.pythonanywhere.com, lalu coba muat ulang.");
   }
 }
 

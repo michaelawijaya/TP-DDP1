@@ -1,5 +1,5 @@
 // ===== 1. Pengaturan =====
-const API = "http://127.0.0.1:8000/api/v1";
+const API = "https://bliss54321.pythonanywhere.com/api/v1";
 const KUNCI_TOKEN = "token"; // sama dengan login.js, detail.js, navbar.js
 
 // Aturan tiap cara kontak (disamakan dengan validators.py punya Michael)
@@ -211,7 +211,7 @@ form.addEventListener("submit", async (event) => {
     window.location.href = "index.html"; // langsung login, balik ke beranda
   } catch (error) {
     console.error(error);
-    pesanForm.textContent = "Gagal terhubung ke server. Pastikan backend jalan di http://127.0.0.1:8000.";
+    pesanForm.textContent = "Gagal terhubung ke server. Pastikan backend jalan di https://bliss54321.pythonanywhere.com.";
   } finally {
     tombolDaftar.disabled = false;
     tombolDaftar.textContent = "Daftar";

@@ -1,7 +1,7 @@
 // ===== 1. Pengaturan =====
 // Alamat backend Django (Michael). TANPA garis miring di akhir.
-const API = "http://127.0.0.1:8000/api/v1";
-const SERVER = "http://127.0.0.1:8000"; // buat foto yang alamatnya "/uploads/..."
+const API = "https://bliss54321.pythonanywhere.com/api/v1";
+const SERVER = "https://bliss54321.pythonanywhere.com"; // buat foto yang alamatnya "/uploads/..."
 const FOTO_CADANGAN = "../static/img/placeholder.svg";
 const PER_HALAMAN = 6;   // jumlah kartu per halaman
 const JEDA_CARI = 300;   // tunggu 300 ms setelah berhenti ngetik, baru cari
@@ -188,7 +188,7 @@ async function muatLaporan() {
     wadah.innerHTML = "";
     wadahHalaman.innerHTML = "";
     info.textContent =
-      "Gagal memuat laporan. Pastikan server backend jalan di http://127.0.0.1:8000, lalu muat ulang halaman.";
+      "Gagal memuat laporan. Pastikan server backend jalan di https://bliss54321.pythonanywhere.com, lalu muat ulang halaman.";
   }
 }
 
