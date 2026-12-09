@@ -4,18 +4,27 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Laporan terkirim &mdash; Lost &amp; Found</title>
+
+  <!-- Font Poppins dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../static/css/style.css" />
   <link rel="stylesheet" href="../static/css/upload2_css.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html">
-        <span aria-hidden="true" class="brand-hole"></span>
-        Lost &amp; Found
-      </a>
-    </div>
-  </header>
+  <!-- ===== NAVBAR (sama dengan beranda, tapi tidak ada yang "active") ===== -->
+<header class="navbar">
+  <a href="index.html" class="navbar-logo">Lost<span>&amp;</span>Found</a>
+  <nav>
+    <ul class="navbar-menu">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="upload.html">Laporkan Barang</a></li>
+      <li><a href="laporan-saya.html">Laporan Saya</a></li>
+      <li><a href="login.html" class="btn-masuk">Masuk</a></li>
+    </ul>
+  </nav>
+</header>
 
   <main class="container">
     <section class="card success">
@@ -24,12 +33,18 @@
       <p>Terima kasih. Laporanmu sudah tersimpan dan bisa dilihat orang lain.</p>
       <div class="actions-row">
         <a class="btn btn-primary" href="upload.html">Buat laporan lain</a>
-        <a class="btn btn-secondary" id="edit-report-link" href="editUp.html">
+        <a class="btn btn-secondary" id="edit-report-link" href="editup.html">
           Edit laporan ini
         </a>
       </div>
     </section>
   </main>
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 Tim TP-DDP1 · Fasilkom UI</p>
+    <p>Website Lost and Found Universitas Indonesia</p>
+  </footer>
+  ```[cite: 11]
   <script src="../static/js/navbar.js"></script>
   <script src="../static/js/script_upload.js"></script>
 </body>
