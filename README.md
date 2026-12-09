@@ -83,7 +83,7 @@ Masalah ini juga terjadi di luar Fasilkom. Karena tidak ada tempat resmi, banyak
 | Unggah gambar | **Pillow** | Memeriksa bahwa file yang diunggah benar-benar gambar yang valid, bukan sekadar berekstensi `.jpg`. |
 | CORS | **django-cors-headers** | Mengizinkan frontend (domain atau port berbeda) memanggil API. |
 | Frontend | **HTML, CSS, JavaScript (Fetch API)** | Halaman statis yang mengambil data dari API secara asinkron dengan `fetch()`, tanpa memuat ulang halaman. |
-| Deployment | **PythonAnywhere** | Hosting Python gratis untuk menjalankan backend agar bisa diakses online. |
+| Deployment | **PythonAnywhere & Vercel** | Hosting gratis untuk menjalankan backend dan frontend agar bisa diakses online. |
 
 **Konsep di luar materi kelas:** pemrograman web dengan framework, arsitektur client-server, REST API dan format JSON, database relasional dengan ORM, autentikasi token, penanganan file upload, pemrograman asinkron di JavaScript, serta deployment ke server.
 
