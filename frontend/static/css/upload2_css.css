@@ -72,6 +72,9 @@ h2 {
     border-bottom: 2px dashed var(--line); /* garis perforasi */
 }
 /* Dua lingkaran di tepi kiri-kanan garis perforasi = lekukan tiket */
+.ticket{
+  margin-bottom: 0.5em;
+}
 .ticket-head::before,
 .ticket-head::after {
     content: "";
