@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Buat laporan &mdash; Lost &amp; Found</title>
+
+        <!-- Font Poppins dari Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../static/css/style.css" />
+        <link rel="stylesheet" href="../static/css/upload2_css.css" />
+    </head>
+    <body>
+        <!-- ===== NAVBAR (sama dengan beranda, tapi tidak ada yang "active") ===== -->
+        <header class="navbar">
+            <a href="index.html" class="navbar-logo"
+                >Lost<span>&amp;</span>Found</a
+            >
+            <nav>
+                <ul class="navbar-menu">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="upload.html">Laporkan Barang</a></li>
+                    <li><a href="laporan-saya.html">Laporan Saya</a></li>
+                    <li><a href="login.html" class="btn-masuk">Masuk</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="container">
+            <div class="ticket">
+                <div class="ticket-head">
+                    <h1>Kehilangan atau menemukan barang?</h1>
+                </div>
+                <p class="lead">
+                    Isi laporan di bawah supaya pemilik dan penemu barang bisa
+                    saling terhubung. Info nama dan kontak pelapor diambil
+                    otomatis dari akunmu.
+                </p>
+            </div>
+
+            <form
+                class="report-form"
+                enctype="multipart/form-data"
+                id="report-form"
+                method="post"
+            >
+                <fieldset aria-describedby="type-error" class="field">
+                    <legend>Jenis laporan</legend>
+                    <div class="segmented">
+                        <label class="segment">
+                            <input
+                                id="type-lost"
+                                name="type"
+                                required
+                                type="radio"
+                                value="LOST"
+                            />
+                            <span class="segment-lost"
+                                >Barang hilang (Lost)</span
+                            >
+                        </label>
+                        <label class="segment">
+                            <input
+                                id="type-found"
+                                name="type"
+                                required
+                                type="radio"
+                                value="FOUND"
+                            />
+                            <span class="segment-found"
+                                >Barang ditemukan (Found)</span
+                            >
+                        </label>
+                    </div>
+                    <p class="error" id="type-error">
+                        Pilih jenis laporan: hilang atau ditemukan.
+                    </p>
+                </fieldset>
+
+                <div class="field">
+                    <label for="itemName">Nama barang</label>
+                    <input
+                        aria-describedby="itemName-hint itemName-error"
+                        autocomplete="off"
+                        id="itemName"
+                        maxlength="100"
+                        minlength="1"
+                        name="itemName"
+                        required
+                        type="text"
+                    />
+                    <p class="hint" id="itemName-hint">
+                        Maksimal 100 karakter.
+                    </p>
+                    <p class="error" id="itemName-error">
+                        Nama barang wajib diisi (maksimal 100 karakter).
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label for="description">Deskripsi</label>
+                    <textarea
+                        aria-describedby="description-hint description-error"
+                        id="description"
+                        maxlength="1000"
+                        minlength="1"
+                        name="description"
+                        required
+                        rows="4"
+                    ></textarea>
+                    <p class="hint" id="description-hint">
+                        Ciri-ciri barang: warna, merek, isi, stiker, goresan.
+                        Maksimal 1000 karakter.
+                    </p>
+                    <p class="error" id="description-error">
+                        Deskripsi wajib diisi (maksimal 1000 karakter).
+                    </p>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="categoryId">Kategori</label>
+                        <select
+                            aria-describedby="categoryId-error"
+                            id="categoryId"
+                            name="categoryId"
+                            required
+                        >
+                            <option value="">Memuat kategori&hellip;</option>
+                        </select>
+                        <p class="error" id="categoryId-error">
+                            Pilih kategori barang.
+                        </p>
+                    </div>
+
+                    <div class="field">
+                        <label for="locationId">
+                            <span class="label-neutral">Lokasi</span>
+                            <span class="label-lost">Lokasi hilang</span>
+                            <span class="label-found">Lokasi ditemukan</span>
+                        </label>
+                        <select
+                            aria-describedby="locationId-error"
+                            id="locationId"
+                            name="locationId"
+                            required
+                        >
+                            <option value="">Memuat lokasi&hellip;</option>
+                        </select>
+                        <p class="error" id="locationId-error">Pilih lokasi.</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="locationDetail">
+                        Detail lokasi <span class="optional">(opsional)</span>
+                    </label>
+                    <input
+                        aria-describedby="locationDetail-hint locationDetail-error"
+                        autocomplete="off"
+                        id="locationDetail"
+                        maxlength="255"
+                        name="locationDetail"
+                        type="text"
+                    />
+                    <p class="hint" id="locationDetail-hint">
+                        Contoh: A6.07, lantai 2 dekat tangga. Maksimal 255
+                        karakter.
+                    </p>
+                    <p class="error" id="locationDetail-error">
+                        Detail lokasi maksimal 255 karakter.
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label for="incidentDate">
+                        <span class="label-neutral">Tanggal kejadian</span>
+                        <span class="label-lost">Tanggal hilang</span>
+                        <span class="label-found">Tanggal ditemukan</span>
+                    </label>
+                    <input
+                        aria-describedby="incidentDate-error"
+                        id="incidentDate"
+                        name="incidentDate"
+                        required
+                        type="date"
+                    />
+                    <p class="error" id="incidentDate-error">
+                        Pilih tanggal yang valid (tidak boleh di masa depan).
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label for="photo">
+                        Foto <span class="optional">(opsional)</span>
+                    </label>
+                    <input
+                        accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                        aria-describedby="photo-hint photo-error"
+                        id="photo"
+                        name="photo"
+                        type="file"
+                    />
+                    <p class="hint" id="photo-hint">
+                        JPG, PNG, atau WebP, maksimal 5 MB.
+                    </p>
+                    <div class="photo-preview" hidden id="photo-preview">
+                        <img
+                            alt="Pratinjau foto yang akan dikirim"
+                            id="photo-preview-img"
+                        />
+                    </div>
+                    <p class="error" id="photo-error">
+                        Foto harus JPG, PNG, atau WebP dan maksimal 5 MB.
+                    </p>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" type="submit">
+                        Kirim laporan
+                    </button>
+                </div>
+            </form>
+        </main>
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <p>&copy; 2026 Tim TP-DDP1 · Fasilkom UI</p>
+            <p>Website Lost and Found Universitas Indonesia</p>
+        </footer>
+
+        <script src="../static/js/navbar.js"></script>
+        <script src="../static/js/script_upload.js"></script>
+    </body>
+</html>
