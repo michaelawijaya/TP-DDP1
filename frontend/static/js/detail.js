@@ -169,6 +169,7 @@ function buatKotakPemilik(lap) {
         tandai selesai supaya laporan hilang dari beranda.
       </p>
       <div class="kontak-tombol">
+        <a class="tombol tombol-garis" href="editup.html?id=${encodeURIComponent(lap.id)}">Edit laporan</a>
         <button type="button" class="tombol tombol-aksen" id="tombol-selesai">${teksSelesai}</button>
         <button type="button" class="tombol tombol-bahaya" id="tombol-hapus">Hapus laporan</button>
       </div>
