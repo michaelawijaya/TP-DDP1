@@ -1,0 +1,346 @@
+:root {
+  --paper: #e8edf2;       /* latar halaman */
+  --card: #ffffff;        /* latar kartu/form */
+  --ink: #13263b;         /* teks utama & tombol utama */
+  --muted: #566678;       /* teks pendukung */
+  --line: #cfd8e1;        /* garis & border */
+  --lost: #b4530a;
+  --lost-soft: #fdf0dc;
+  --found: #0b6e66;
+  --found-soft: #d9f2ee;
+  --danger: #b3261e;
+  --danger-soft: #fdecea;
+  --success: #1b6e3a;
+  --success-soft: #e4f4ea;
+  --accent: var(--ink);   /* warna aksen aktif; berubah mengikuti Lost/Found */
+  --accent-soft: #e4e9ef;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(19, 38, 59, 0.06), 0 10px 28px rgba(19, 38, 59, 0.08);
+}
+
+/* ---------- Dasar ---------- */
+* { box-sizing: border-box; }
+
+/* Atribut hidden harus selalu menang atas display bawaan komponen lain */
+[hidden] { display: none !important; }
+
+.container { max-width: 680px; margin: 0 auto; padding: 0 1rem 3rem; }
+
+h1, h2 { line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 0.5rem; }
+h1 { font-size: clamp(1.5rem, 4.5vw, 2rem); }
+h2 { font-size: 1.15rem; }
+
+/* ---------- Header ---------- */
+.site-header { padding: 1rem 0 0; }
+.site-header main.container { padding-bottom: 0; }
+.brand {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+/* Lubang tali pada label barang */
+.brand-hole {
+  padding-bottom: 1.1rem;
+  border-bottom: 2px dashed var(--line); /* garis perforasi */
+}
+/* Dua lingkaran di tepi kiri-kanan garis perforasi = lekukan tiket */
+.ticket-head::before,
+.ticket-head::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.ticket-head::before { left: calc(-1.5rem - 11px); }
+.ticket-head::after { right: calc(-1.5rem - 11px); }
+.ticket .lead { margin: 1.1rem 0 0; color: var(--muted); }
+
+/* ---------- Kartu & form ---------- */
+.report-form,
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.report-form {
+  padding: 1.5rem;
+  border-top: 6px solid var(--accent); /* warna garis atas mengikuti Lost/Found */
+}
+.card { padding: 1.5rem; margin-top: 1rem; }
+
+.report-form:has(#type-lost:checked)  { --accent: var(--lost);  --accent-soft: var(--lost-soft); }
+.report-form:has(#type-found:checked) { --accent: var(--found); --accent-soft: var(--found-soft); }
+
+/* Label ganda: .label-neutral (belum memilih), .label-lost, .label-found */
+.label-lost, .label-found { display: none; }
+.report-form:has(#type-lost:checked) .label-neutral,
+.report-form:has(#type-found:checked) .label-neutral { display: none; }
+.report-form:has(#type-lost:checked)  .label-lost  { display: inline; }
+.report-form:has(#type-found:checked) .label-found { display: inline; }
+
+/* Dua tombol pilihan Lost/Found berdampingan */
+.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.segment { position: relative; margin: 0; font-weight: 600; }
+.segment input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.segment span {
+  display: block;
+  padding: 0.8rem 0.5rem;
+  text-align: center;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.segment input:checked + span.segment-lost  { border-color: var(--lost);  background: var(--lost-soft);  color: var(--lost); }
+.segment input:checked + span.segment-found { border-color: var(--found); background: var(--found-soft); color: var(--found); }
+.segment input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--accent) 45%, white); outline-offset: 2px; }
+
+/* ---------- Isian ---------- */
+.field { margin: 0 0 1.1rem; padding: 0; border: 0; min-width: 0; }
+.field > label,
+.field > legend {
+  display: block;
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+.optional { font-weight: 400; color: var(--muted); }
+.hint { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
+
+input[type="text"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+textarea { resize: vertical; min-height: 6rem; }
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, white);
+  outline-offset: 2px;
+}
+
+/* Dua kolom berdampingan di layar lebar */
+.row { display: grid; gap: 0 1rem; }
+@media (min-width: 600px) {
+  .row { grid-template-columns: 1fr 1fr; }
+  .row-contact { grid-template-columns: 11rem 1fr; }
+}
+
+/* ------------------------------------------------------------
+   [Fitur: Pesan error di bawah tiap isian — tanpa JS]
+   Pesan sudah ada di HTML tapi disembunyikan. Pesan muncul kalau:
+   (a) browser menandai isian salah setelah pengguna mengisinya atau menekan
+       Kirim (pseudo-class :user-invalid, hasil dari atribut required/minlength/
+       maxlength/pattern di HTML), atau
+   (b) backend/JS menambahkan class "has-error" pada .field.
+   ------------------------------------------------------------ */
+.error {
+  display: none;
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+.field:has(:user-invalid) .error,
+.field.has-error .error { display: block; }
+
+/* Isian yang salah: border & latar kemerahan */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid,
+.field.has-error input:not([type="radio"]),
+.field.has-error select,
+.field.has-error textarea {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+/* Saat salah, petunjuk biasa disembunyikan supaya tidak menumpuk dengan pesan error.
+   Pengecualian: petunjuk format kontak (.contact-hint) tetap tampil, karena pesan error
+   kontak bersifat umum dan contoh formatnya justru membantu memperbaiki isian. */
+.field:has(:user-invalid) > .hint:not(.contact-hint),
+.field.has-error > .hint:not(.contact-hint) { display: none; }
+
+/* ------------------------------------------------------------
+   [Fitur: Format kontak sesuai jenisnya — tanpa JS]
+   Petunjuk format di bawah kolom kontak berganti mengikuti
+   pilihan "Cara kontak". (Pengecekan formatnya sendiri butuh JS atau backend.)
+   ------------------------------------------------------------ */
+.contact-hint { display: none; }
+.report-form:has(#contact_method option[value=""]:checked)        .contact-hint-default,
+.report-form:has(#contact_method option[value="email"]:checked)   .contact-hint-email,
+.report-form:has(#contact_method option[value="phone"]:checked)   .contact-hint-phone,
+.report-form:has(#contact_method option[value="line"]:checked)    .contact-hint-line,
+.report-form:has(#contact_method option[value="discord"]:checked) .contact-hint-discord { display: block; }
+
+/* ------------------------------------------------------------
+   [Fitur: Preview foto sebelum dikirim]
+   Tampilan kotak preview. Gambarnya diisi oleh JS (atau dari server di halaman edit);
+   CSS hanya mengatur ukuran dan bentuknya.
+   ------------------------------------------------------------ */
+.photo-preview {
+  margin-top: 0.6rem;
+  max-width: 280px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.photo-preview img { display: block; width: 100%; max-height: 240px; object-fit: cover; }
+
+/* Kotak centang "Hapus foto ini". Selektor .field > label.check dipakai supaya
+   menang atas aturan .field > label (display: block) di atas. */
+.field > label.check { display: flex; align-items: center; gap: 0.5rem; margin: 0.6rem 0 0; font-weight: 400; }
+.check input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--danger); }
+
+/* ---------- Tombol ---------- */
+.form-actions { margin-top: 1.5rem; }
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: #0b1826; }
+.btn-secondary { background: #fff; border-color: var(--ink); color: var(--ink); }
+.btn-secondary:hover { background: var(--accent-soft); }
+.btn-danger { background: #fff; border-color: var(--danger); color: var(--danger); }
+.btn-danger:hover { background: var(--danger-soft); }
+.btn-solid-danger { background: var(--danger); color: #fff; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.actions-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem; margin-top: 1rem; }
+
+/* ---------- Halaman "berhasil" ---------- */
+.success { margin-top: 1.25rem; padding: 2rem 1.5rem; }
+.success-mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.success p { margin: 0 0 0.5rem; color: var(--muted); }
+
+/* ---------- Halaman edit: panel status & tombol aksi ---------- */
+.actions p { margin: 0 0 0.75rem; }
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: var(--lost-soft);
+  color: var(--lost);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.badge-done { background: var(--success-soft); color: var(--success); }
+
+/* ------------------------------------------------------------
+   [Fitur: Tombol "Hapus" dengan konfirmasi — tanpa JS]
+   Memakai <details>: klik "Hapus laporan" membuka pertanyaan konfirmasi,
+   dan tombol "Ya, hapus" yang sebenarnya baru muncul di dalamnya.
+   ------------------------------------------------------------ */
+.confirm summary {
+  display: inline-block;
+  list-style: none; /* sembunyikan segitiga bawaan */
+}
+.confirm summary::-webkit-details-marker { display: none; }
+.confirm[open] summary { display: none; } /* setelah dibuka, tombol awal diganti panel konfirmasi */
+.confirm-box {
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--danger);
+  border-radius: 10px;
+  background: var(--danger-soft);
+}
+.confirm-box p { margin: 0 0 0.75rem; color: var(--danger); font-weight: 600; }
+.confirm-box .actions-row { margin: 0; }
+
+/* Form kecil di dalam panel aksi tidak perlu jarak tambahan */
+.inline-form { margin: 0; }
+
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+
+/* ---------- Penyesuaian layar kecil ---------- */
+@media (max-width: 480px) {
+  .container {
+    padding-right: 0.85rem;
+    padding-left: 0.85rem;
+  }
+
+  .ticket,
+  .report-form,
+  .card {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .segmented {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions .btn,
+  .actions-row .btn,
+  .actions-row .inline-form {
+    width: 100%;
+  }
+
+  .actions-row .inline-form .btn {
+    width: 100%;
+  }
+}
+/* ------------------------------------------------------------
+   TAMBAHAN UNTUK script.js — kotak pesan
+   Dipakai script.js untuk: error saat kirim gagal, "Perubahan berhasil disimpan",
+   "Laporan ditandai selesai", dan pesan gagal memuat laporan.
+   ------------------------------------------------------------ */
+.alert {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+.alert-error   { background: var(--danger-soft);  border-color: #f1b8b4; color: #7a1a15; }
+.alert-success { background: var(--success-soft); border-color: #b6dfc3; color: #14502a; }
+
+/* Perbaikan layar kecil: padding kartu di HP adalah 1rem (bukan 1.5rem), jadi posisi dua
+   lingkaran "lekukan tiket" ikut disesuaikan. Tanpa ini halaman bisa bergeser ke samping di HP. */
+@media (max-width: 480px) {
+  .ticket-head::before { left: calc(-1rem - 11px); }
+  .ticket-head::after  { right: calc(-1rem - 11px); }
+}
