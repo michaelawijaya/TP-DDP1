@@ -1,6 +1,6 @@
 // ===== 1. Pengaturan =====
-const API = "http://127.0.0.1:8000/api/v1";
-const SERVER = "http://127.0.0.1:8000"; // buat foto yang alamatnya "/uploads/..."
+const API = "https://bliss54321.pythonanywhere.com/api/v1";
+const SERVER = "https://bliss54321.pythonanywhere.com"; // buat foto yang alamatnya "/uploads/..."
 const FOTO_CADANGAN = "../static/img/placeholder.svg";
 const KUNCI_TOKEN = "token"; // sama dengan login.js, detail.js, navbar.js
 
@@ -148,7 +148,7 @@ async function mulai() {
     wadah.innerHTML = daftar.map(buatKartu).join("");
   } catch (error) {
     console.error(error);
-    info.textContent = "Gagal memuat laporan. Pastikan backend jalan di http://127.0.0.1:8000, lalu muat ulang.";
+    info.textContent = "Gagal memuat laporan. Pastikan backend jalan di https://bliss54321.pythonanywhere.com, lalu muat ulang.";
   }
 }
 

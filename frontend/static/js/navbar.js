@@ -5,7 +5,7 @@
 // Semua kode dibungkus (function () { ... })(); supaya nama-nama di sini
 // (misalnya API) nggak bentrok sama nama yang sama di beranda.js / detail.js.
 (function () {
-  const API = "http://127.0.0.1:8000/api/v1";
+  const API = "https://bliss54321.pythonanywhere.com/api/v1";
   const KUNCI_TOKEN = "token"; // sama dengan detail.js & login.js
 
   function ambilToken() {
