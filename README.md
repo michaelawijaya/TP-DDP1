@@ -179,19 +179,15 @@ Buka folder `TP-DDP1` di VS Code, klik kanan `frontend/templates/index.html`, la
 3. **Buat database dan isi data awal**
    ```bash
    python manage.py migrate
-   python manage.py seed_mock_data
+   python manage.py seed_mock_data --dir ../mock-data
    ```
-4. **(Opsional) Buat akun admin Django**
+4. **Jalankan server**
    ```bash
-   python manage.py createsuperuser
-   ```
-5. **Jalankan server**
-   ```bash
-   python manage.py runserver
+   $env:ADMIN_PASSWORD="Password"; python manage.py runserver
    ```
    API tersedia di `http://127.0.0.1:8000/api/v1/`.
-6. **Arahkan frontend ke server lokal.** Ganti alamat `https://bliss54321.pythonanywhere.com` menjadi `http://127.0.0.1:8000` di file-file `frontend/static/js/` (`beranda.js`, `detail.js`, `login.js`, `daftar.js`, `laporan-saya.js`, `navbar.js`, `script_upload.js`).
-7. **Buka frontend** dengan Live Server seperti pada Opsi A.
+5. **Arahkan frontend ke server lokal.** Ganti alamat `https://bliss54321.pythonanywhere.com` menjadi `http://127.0.0.1:8000` di file-file `frontend/static/js/` (`beranda.js`, `detail.js`, `login.js`, `daftar.js`, `laporan-saya.js`, `navbar.js`, `script_upload.js`).
+6. **Buka frontend** dengan Live Server seperti pada Opsi A.
 
 > Port Live Server (`5500`) sudah diizinkan di pengaturan CORS (`server/config/settings.py`).
 
@@ -206,7 +202,7 @@ Buka folder `TP-DDP1` di VS Code, klik kanan `frontend/templates/index.html`, la
 ### Menjalankan tes
 ```bash
 cd server
-python manage.py test reports
+python manage.py test reports -v 2
 ```
 
 ---
