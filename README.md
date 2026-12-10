@@ -145,12 +145,16 @@ TP-DDP1/
 
 ## Cara Menjalankan
 
-### Prasyarat
+### Opsi A: Pakai frontend dan backend online
+
+Frontend dapat dikunjungi di **https://tp-ddp1-lost-and-found.vercel.app/templates/index.html** yang terhubung dengan backend di **https://bliss54321.pythonanywhere.com**.
+
+### Prasyarat langkah-langkah selanjutnya
 - Python 3.12 atau lebih baru
 - Git
 - VS Code dengan ekstensi **Live Server** (atau web server statis lain)
 
-### Opsi A: Pakai backend online (paling cepat)
+### Opsi B: Pakai backend online
 
 Backend sudah berjalan di **https://bliss54321.pythonanywhere.com**, dan frontend secara default sudah terhubung ke sana.
 
@@ -161,7 +165,7 @@ cd TP-DDP1
 
 Buka folder `TP-DDP1` di VS Code, klik kanan `frontend/templates/index.html`, lalu pilih **Open with Live Server**. Website akan terbuka di `http://127.0.0.1:5500/...`.
 
-### Opsi B: Jalankan backend sendiri (lokal)
+### Opsi C: Jalankan backend sendiri (lokal)
 
 1. **Masuk ke folder server dan buat virtual environment**
    ```bash
